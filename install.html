@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install PHI Shield — 60-second setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #1a56db; --blue-light: #e8effc; --blue-dark: #0f3285;
+  --green: #059669; --green-light: #d1fae5;
+  --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+  --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151;
+  --gray-800: #1f2937; --gray-900: #111827;
+}
+body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; }
+a { color: var(--blue); text-decoration: none; }
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
+nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1120px; }
+.logo { font-size: 20px; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 8px; }
+.logo svg { width: 28px; height: 28px; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--gray-600); font-size: 14px; font-weight: 500; }
+
+.hero { padding: 60px 0 40px; text-align: center; }
+.hero h1 { font-size: 36px; font-weight: 800; color: var(--gray-900); margin-bottom: 12px; }
+.hero p { font-size: 16px; color: var(--gray-500); max-width: 540px; margin: 0 auto; }
+
+.paths { padding: 40px 0 80px; }
+.path { margin-bottom: 48px; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; }
+.path-header { padding: 24px 28px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 16px; }
+.path-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.path-header h2 { font-size: 20px; font-weight: 700; color: var(--gray-900); }
+.path-header .audience { font-size: 13px; color: var(--gray-500); font-weight: 500; }
+.path-header .time { margin-left: auto; font-size: 13px; color: var(--green); font-weight: 600; background: var(--green-light); padding: 4px 12px; border-radius: 100px; }
+.path-body { padding: 28px; }
+
+.step { display: flex; gap: 16px; margin-bottom: 24px; }
+.step:last-child { margin-bottom: 0; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--blue-light); color: var(--blue); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-content h3 { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+.step-content p { font-size: 14px; color: var(--gray-600); }
+pre { background: var(--gray-900); color: #e5e7eb; padding: 14px 18px; border-radius: 8px; font-size: 14px; font-family: 'Courier New', monospace; margin-top: 8px; overflow-x: auto; }
+pre .comment { color: #6b7280; }
+
+.note { background: var(--blue-light); border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--blue-dark); margin-top: 16px; }
+
+footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gray-500); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container" style="max-width:1120px;">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 28 28" fill="none"><path d="M14 1.5 L25 4.5 Q26 5 26 6 L26 13 Q26 21 14 26.5 Q2 21 2 13 L2 6 Q2 5 3 4.5 Z" fill="#1a56db"/><line x1="14" y1="5" x2="14" y2="23" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="12.5" r="5.5" fill="none" stroke="white" stroke-width="1.8"/></svg>
+      PHI Shield
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="demo.html">Demo</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>Install PHI Shield</h1>
+    <p>Four ways to deploy. Pick the one that fits your workflow. All paths lead to the same zero-PHI-leak protection.</p>
+  </div>
+</section>
+
+<section class="paths">
+  <div class="container">
+
+    <div class="path">
+      <div class="path-header">
+        <div class="path-icon" style="background:#e8effc;color:#1a56db;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/></svg>
+        </div>
+        <div>
+          <h2>Chrome Extension</h2>
+          <div class="audience">For clinicians, researchers, anyone using LLMs in a browser</div>
+        </div>
+        <div class="time">~2 min</div>
+      </div>
+      <div class="path-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Download the extension</h3>
+            <p>Download <a href="https://github.com/roniamiel111/PHIShield/releases">phi-shield-extension.zip</a> from the latest release.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Open Chrome Extensions</h3>
+            <p>Go to <code>chrome://extensions</code> in Chrome. Turn on <strong>Developer mode</strong> (top right toggle).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Load the extension</h3>
+            <p>Unzip the download. Click <strong>"Load unpacked"</strong> and select the unzipped folder. The PHI Shield icon appears in your toolbar.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>Use any LLM</h3>
+            <p>Open ChatGPT, Claude, Gemini, Perplexity, Mistral, HuggingChat, or Poe. Type a clinical note with PHI. The extension scrubs it automatically before it leaves your browser.</p>
+          </div>
+        </div>
+        <div class="note">Coming soon: one-click install from the Chrome Web Store. No developer mode needed.</div>
+      </div>
+    </div>
+
+    <div class="path">
+      <div class="path-header">
+        <div class="path-icon" style="background:#fef3c7;color:#b45309;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div>
+          <h2>Python API Proxy</h2>
+          <div class="audience">For developers integrating with OpenAI, Anthropic, Azure, or Vertex AI</div>
+        </div>
+        <div class="time">~60 sec</div>
+      </div>
+      <div class="path-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Install from PyPI</h3>
+            <pre>pip install phi-shield</pre>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Start the server</h3>
+            <pre>phi-shield serve</pre>
+            <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code>. Open <code>/docs</code> for the interactive API playground.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Point your LLM client at it</h3>
+            <pre><span class="comment"># OpenAI example — change one line:</span>
+client = OpenAI(base_url="http://localhost:8420/v1/openai")</pre>
+            <p style="margin-top:8px;">That's it. Every request is scrubbed. Every response is restored.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="path">
+      <div class="path-header">
+        <div class="path-icon" style="background:#ede9fe;color:#7c3aed;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div>
+          <h2>Desktop App</h2>
+          <div class="audience">For clinicians who want system-wide protection without a browser</div>
+        </div>
+        <div class="time">~3 min</div>
+      </div>
+      <div class="path-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Download for your platform</h3>
+            <p>Get the installer from <a href="https://github.com/roniamiel111/PHIShield/releases">GitHub Releases</a>:</p>
+            <p style="margin-top:4px;"><strong>Windows:</strong> <code>PHIShield-Setup.exe</code> &middot; <strong>macOS:</strong> <code>PHIShield.dmg</code> &middot; <strong>Linux:</strong> <code>PHIShield.AppImage</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Run the installer</h3>
+            <p>Double-click to install. PHI Shield appears in your system tray. No command line needed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Scrub text from anywhere</h3>
+            <p>Copy a clinical note to your clipboard, press the hotkey, and get scrubbed text back. Or use the scrub window to process files.</p>
+          </div>
+        </div>
+        <div class="note">Desktop installers are built with Electron and auto-update. Currently available as source build — packaged installers coming in next release.</div>
+      </div>
+    </div>
+
+    <div class="path">
+      <div class="path-header">
+        <div class="path-icon" style="background:#d1fae5;color:#059669;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+        </div>
+        <div>
+          <h2>Docker</h2>
+          <div class="audience">For IT teams deploying to servers, Kubernetes, or cloud</div>
+        </div>
+        <div class="time">~90 sec</div>
+      </div>
+      <div class="path-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>One command</h3>
+            <pre>docker compose up -d</pre>
+            <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code> with persistent storage, health checks, and auto-restart.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Or build from source</h3>
+            <pre>git clone https://github.com/roniamiel111/PHIShield.git
+cd PHIShield
+docker compose up -d --build</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2026 PHI Shield. All rights reserved. &middot; <a href="index.html">Home</a>
+  </div>
+</footer>
+
+</body>
+</html>
