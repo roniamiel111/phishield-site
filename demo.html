@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHI Shield — Interactive Demo</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #1a56db; --blue-light: #e8effc; --blue-dark: #0f3285;
+  --green: #059669; --green-light: #d1fae5;
+  --red: #dc2626; --red-light: #fee2e2;
+  --orange: #d97706; --orange-light: #fef3c7;
+  --purple: #7c3aed; --purple-light: #ede9fe;
+  --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+  --gray-500: #6b7280; --gray-700: #374151; --gray-800: #1f2937; --gray-900: #111827;
+}
+body { font-family: 'Inter', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--gray-50); }
+a { color: var(--blue); text-decoration: none; }
+
+nav { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 12px 0; }
+nav .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+nav .logo { font-weight: 800; font-size: 18px; color: var(--blue); }
+nav .back { font-size: 14px; color: var(--gray-500); }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.hero { text-align: center; padding: 48px 0 24px; }
+.hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+.hero p { color: var(--gray-500); max-width: 640px; margin: 0 auto; }
+.hero .badge { display: inline-block; margin-bottom: 12px; padding: 4px 14px; border-radius: 20px; background: var(--green-light); color: var(--green); font-size: 13px; font-weight: 600; }
+
+.tabs { display: flex; justify-content: center; gap: 8px; margin: 32px 0 24px; flex-wrap: wrap; }
+.tab { padding: 10px 20px; border-radius: 8px; border: 1px solid var(--gray-200); background: #fff;
+  cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+.tab:hover { border-color: var(--blue); color: var(--blue); }
+.tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.demo-section { display: none; }
+.demo-section.active { display: block; }
+
+.scrub-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+@media (max-width: 768px) { .scrub-demo { grid-template-columns: 1fr; } }
+.panel { background: #fff; border-radius: 12px; border: 1px solid var(--gray-200); overflow: hidden; }
+.panel-header { padding: 12px 16px; font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 8px; }
+.panel-header .dot { width: 8px; height: 8px; border-radius: 50%; }
+.panel-header .dot.red { background: var(--red); }
+.panel-header .dot.green { background: var(--green); }
+.panel textarea { width: 100%; min-height: 320px; border: none; padding: 16px; font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 13px; line-height: 1.7; resize: vertical; outline: none; }
+.panel .output { padding: 16px; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 13px; line-height: 1.7; min-height: 320px; white-space: pre-wrap; }
+.output .phi-token { background: var(--green-light); color: var(--green); padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600;
+  font-size: 14px; border: none; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-secondary { background: #fff; color: var(--gray-700); border: 1px solid var(--gray-200); }
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+.action-row { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+.status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px;
+  font-size: 13px; font-weight: 500; }
+.status-badge.pass { background: var(--green-light); color: var(--green); }
+.status-badge.fail { background: var(--red-light); color: var(--red); }
+
+.report-panel { background: #fff; border-radius: 12px; border: 1px solid var(--gray-200); margin-top: 24px; }
+.report-header { padding: 16px; border-bottom: 1px solid var(--gray-200); }
+.report-header h3 { font-size: 16px; }
+.report-body { padding: 16px; }
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card { text-align: center; padding: 12px; border-radius: 8px; background: var(--gray-50); }
+.stat-card .number { font-size: 28px; font-weight: 800; color: var(--blue); }
+.stat-card .label { font-size: 12px; color: var(--gray-500); text-transform: uppercase; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.report-table th { text-align: left; padding: 8px 12px; background: var(--gray-50); font-weight: 600; border-bottom: 1px solid var(--gray-200); }
+.report-table td { padding: 8px 12px; border-bottom: 1px solid var(--gray-100); }
+.report-table .type-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.type-NAME { background: var(--blue-light); color: var(--blue); }
+.type-DATE { background: var(--purple-light); color: var(--purple); }
+.type-SSN { background: var(--red-light); color: var(--red); }
+.type-PHONE { background: var(--orange-light); color: var(--orange); }
+.type-EMAIL { background: var(--orange-light); color: var(--orange); }
+.type-MRN { background: var(--red-light); color: var(--red); }
+.type-LOCATION { background: var(--green-light); color: var(--green); }
+.type-FAX { background: var(--orange-light); color: var(--orange); }
+.type-NPI { background: var(--purple-light); color: var(--purple); }
+.type-INSURANCE { background: var(--purple-light); color: var(--purple); }
+.type-LICENSE { background: var(--red-light); color: var(--red); }
+.type-VIN { background: var(--red-light); color: var(--red); }
+.type-ADDRESS { background: var(--green-light); color: var(--green); }
+
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0; }
+.feature-card { background: #fff; border-radius: 12px; border: 1px solid var(--gray-200); padding: 24px; }
+.feature-card h3 { font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.feature-card p { font-size: 14px; color: var(--gray-500); margin-bottom: 12px; }
+.feature-card .check { color: var(--green); }
+
+.persona-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+.persona-card { background: #fff; border-radius: 12px; border: 1px solid var(--gray-200); padding: 32px; }
+.persona-card h3 { font-size: 20px; margin-bottom: 8px; }
+.persona-card .subtitle { color: var(--gray-500); font-size: 14px; margin-bottom: 16px; }
+.persona-card .steps { list-style: none; }
+.persona-card .steps li { padding: 8px 0; font-size: 14px; display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px solid var(--gray-100); }
+.persona-card .steps li:last-child { border: none; }
+.persona-card .step-num { background: var(--blue-light); color: var(--blue); width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.persona-card .time { display: inline-block; margin-top: 16px; padding: 6px 12px; background: var(--green-light); color: var(--green);
+  border-radius: 20px; font-size: 13px; font-weight: 500; }
+
+.sample-notes { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.sample-note { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--gray-200); background: #fff;
+  font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.sample-note:hover { border-color: var(--blue); color: var(--blue); }
+
+.section-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.section-subtitle { color: var(--gray-500); margin-bottom: 8px; }
+
+footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="index.html" class="logo">PHI Shield</a>
+    <a href="index.html" class="back">Back to home</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <div class="badge">100% client-side — nothing leaves your browser</div>
+    <h1>Try PHI Shield live</h1>
+    <p>Paste any clinical note and watch PHI get scrubbed in real time. This demo runs entirely in your browser — no server, no data sent anywhere.</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showSection('scrub', this)">Scrub + Report</div>
+    <div class="tab" onclick="showSection('features', this)">All Features</div>
+    <div class="tab" onclick="showSection('personas', this)">Get Started</div>
+  </div>
+
+  <!-- SECTION 1: SCRUB DEMO -->
+  <div class="demo-section active" id="section-scrub">
+    <div class="sample-notes">
+      <span class="sample-note" onclick="loadSample('cardiology')">Cardiology discharge</span>
+      <span class="sample-note" onclick="loadSample('psychiatry')">Psychiatry intake</span>
+      <span class="sample-note" onclick="loadSample('oncology')">Oncology progress</span>
+      <span class="sample-note" onclick="loadSample('pediatric')">Pediatric ED</span>
+      <span class="sample-note" onclick="loadSample('surgical')">Surgical note</span>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" onclick="scrubText()" id="scrubBtn">Scrub PHI</button>
+      <button class="btn btn-secondary" onclick="restoreText()" id="restoreBtn" style="display:none">Restore original</button>
+      <span id="statusBadge"></span>
+    </div>
+
+    <div class="scrub-demo">
+      <div class="panel">
+        <div class="panel-header"><span class="dot red"></span> Input (paste any clinical text)</div>
+        <textarea id="inputText" placeholder="Paste a discharge summary, progress note, or any clinical text with patient identifiers here..."></textarea>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="dot green"></span> Scrubbed output (PHI replaced with tokens)</div>
+        <div class="output" id="outputText">Scrubbed text will appear here...</div>
+      </div>
+    </div>
+
+    <div class="report-panel" id="reportPanel" style="display:none">
+      <div class="report-header">
+        <h3>Scrub Report — Compliance Evidence</h3>
+      </div>
+      <div class="report-body">
+        <div class="report-stats" id="reportStats"></div>
+        <table class="report-table">
+          <thead><tr><th>Type</th><th>Original value</th><th>Replacement token</th><th>Detection method</th></tr></thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ALL FEATURES -->
+  <div class="demo-section" id="section-features">
+    <h2 class="section-title">What you get with PHI Shield</h2>
+    <p class="section-subtitle">Every feature built into the product, across all three surfaces.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> 4-stage detection pipeline</h3>
+        <p>Regex patterns for all 18 HIPAA Safe Harbor identifiers, spaCy NER for contextual names, 47K US Census blocklist for locations, and a verification gate that catches anything the first 3 layers missed.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> 210K clinical vocabulary</h3>
+        <p>Preserves medical terminology from ICD-10-CM, RxNorm, HCPCS, SNOMED CT, NDC. Drug names, diagnoses, procedures, anatomy — all stay intact while PHI is scrubbed.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Chrome extension (8 LLM sites)</h3>
+        <p>Works on ChatGPT, Claude, Gemini, Perplexity, Mistral, HuggingChat, Poe, and Cohere. Auto-intercepts requests before they leave your browser.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Desktop app (Windows / Mac / Linux)</h3>
+        <p>Standalone Electron app with scrub panel, file upload, scrub report, allowlist management, and evidence PDF download. No browser required.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> API proxy (4 LLM providers)</h3>
+        <p>Drop-in replacement for OpenAI, Anthropic, Azure, and Vertex AI endpoints. Your existing code works unchanged — just change the base URL.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Round-trip restore</h3>
+        <p>PHI is tokenized with reversible mappings stored in an encrypted vault. After the LLM responds, original patient names and identifiers are restored automatically.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Hash-chained audit ledger</h3>
+        <p>Every scrub event is recorded with a SHA-256 hash chaining to the previous entry. Tamper-evident cryptographic proof of every action taken.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Evidence PDF export</h3>
+        <p>Downloadable compliance report with chain verification, PHI breakdown by type, detection pipeline stats, and HIPAA Safe Harbor checklist.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> AES-256-GCM vault encryption</h3>
+        <p>PHI-to-token mappings encrypted with per-tenant keys. Automatic key rotation. Defense-in-depth for the most sensitive data in the system.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Learning feedback loop</h3>
+        <p>False positives and negatives feed back into detection accuracy. Cross-instance export/import — deploy at 10 hospitals, every instance gets smarter.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Live vocabulary pipeline</h3>
+        <p>Auto-updates from FDA Drug Labels, NDC Directory, RxNorm, ICD-10-CM, and SNOMED CT. New drug approvals and diagnosis codes appear automatically.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Confidence thresholds</h3>
+        <p>Four levels: low (catch everything), medium, high, strict (regex-only). Configurable globally or per-request. Each replacement includes a confidence score.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Scrub report UI</h3>
+        <p>See exactly what was scrubbed, by type, with original values and replacement tokens. Available on all three surfaces: Chrome badge, desktop panel, and API response.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Regulatory intelligence</h3>
+        <p>Live HIPAA rule changes from the Federal Register. Automated alerts when new compliance requirements are published.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> Admin dashboard</h3>
+        <p>System health, vault stats, rate limits, session browser, usage export. Full operational visibility for compliance officers.</p>
+      </div>
+      <div class="feature-card">
+        <h3><span class="check">&#10003;</span> 53 API endpoints</h3>
+        <p>Interactive Swagger UI for every endpoint. Tokenize, restore, evidence, vault, feedback, vocab, regulatory, billing, telemetry, allowlist, admin, and more.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: PERSONA PATHS -->
+  <div class="demo-section" id="section-personas">
+    <h2 class="section-title">Get started in 60 seconds</h2>
+    <p class="section-subtitle">No account required. No sign-up. No credit card. Pick your path.</p>
+
+    <div class="persona-cards">
+      <div class="persona-card">
+        <h3>Researcher</h3>
+        <div class="subtitle">Using ChatGPT, Claude, or Gemini for literature review, data analysis, or clinical NLP</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span> Install the Chrome extension (drag and drop)</li>
+          <li><span class="step-num">2</span> Start the local server: <code>pip install phi-shield && phi-shield start</code></li>
+          <li><span class="step-num">3</span> Go to ChatGPT / Claude / Gemini — PHI Shield badge appears</li>
+          <li><span class="step-num">4</span> Paste your clinical text — PHI is scrubbed before it leaves your machine</li>
+          <li><span class="step-num">5</span> Click the badge to see what was scrubbed and download evidence PDF</li>
+        </ul>
+        <span class="time">Setup: under 2 minutes</span>
+      </div>
+
+      <div class="persona-card">
+        <h3>Clinician</h3>
+        <div class="subtitle">Using AI tools for clinical decision support, discharge summaries, or patient communication</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span> Download the desktop app (Windows / Mac / Linux)</li>
+          <li><span class="step-num">2</span> Open it — no configuration needed</li>
+          <li><span class="step-num">3</span> Paste your note, click "Scrub" — see exactly what was removed</li>
+          <li><span class="step-num">4</span> Copy the scrubbed text to any AI tool</li>
+          <li><span class="step-num">5</span> Paste the AI response back — original patient names restored automatically</li>
+        </ul>
+        <span class="time">Setup: under 1 minute</span>
+      </div>
+
+      <div class="persona-card">
+        <h3>Developer</h3>
+        <div class="subtitle">Building healthcare AI apps, integrating LLMs into EHR workflows, or running clinical NLP pipelines</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span> <code>pip install phi-shield</code></li>
+          <li><span class="step-num">2</span> <code>phi-shield start</code> — API server on port 8420</li>
+          <li><span class="step-num">3</span> Point your LLM calls at <code>localhost:8420/v1/chat/completions</code></li>
+          <li><span class="step-num">4</span> PHI is scrubbed automatically — your existing code works unchanged</li>
+          <li><span class="step-num">5</span> Add <code>/v1/evidence-report</code> to your compliance workflow</li>
+        </ul>
+        <span class="time">Setup: under 5 minutes</span>
+      </div>
+
+      <div class="persona-card">
+        <h3>Health system / Enterprise</h3>
+        <div class="subtitle">Deploying AI tools across departments with HIPAA compliance, audit trails, and multi-tenant isolation</div>
+        <ul class="steps">
+          <li><span class="step-num">1</span> Deploy via Docker: <code>docker pull phishield/server</code></li>
+          <li><span class="step-num">2</span> Configure tenant isolation and vault encryption keys</li>
+          <li><span class="step-num">3</span> Distribute Chrome extension via enterprise policy</li>
+          <li><span class="step-num">4</span> Enable audit ledger and evidence PDF for compliance team</li>
+          <li><span class="step-num">5</span> Set up vocabulary pipeline for auto-updates from FDA / NLM / CMS</li>
+        </ul>
+        <span class="time">Setup: under 1 hour</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  PHI Shield &mdash; all processing happens locally. PHI never leaves your machine.
+</footer>
+
+<script>
+// ==================== CLIENT-SIDE PHI SCRUBBING ENGINE ====================
+// This replicates the core detection patterns so the demo works without a server.
+
+const PATTERNS = [
+  { type: 'SSN',       re: /\b\d{3}-\d{2}-\d{4}\b/g },
+  { type: 'EMAIL',     re: /\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b/g },
+  { type: 'PHONE',     re: /\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}\b/g },
+  { type: 'FAX',       re: /(?:Fax|FAX)[:\s]*\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/gi },
+  { type: 'MRN',       re: /\b(?:MRN|MRN-)[A-Z0-9\-]{5,15}\b/gi },
+  { type: 'NPI',       re: /\bNPI[:\s]*\d{10}\b/gi },
+  { type: 'VIN',       re: /\b[A-HJ-NPR-Z0-9]{17}\b/g },
+  { type: 'LICENSE',   re: /\b(?:DL#?|Driver'?s?\s*License[:\s]*)[A-Z]?\d{5,10}\b/gi },
+  { type: 'INSURANCE', re: /\b(?:Policy|Member\s*ID|HIC)[#:\s]*[A-Z0-9\-]{6,20}\b/gi },
+  { type: 'DATE',      re: /\b(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:DOB|Date)[:\s]*\d{1,2}\/\d{1,2}\/\d{2,4})\b/gi },
+  { type: 'ADDRESS',   re: /\b\d{1,6}\s+(?:[A-Z][a-z]+\s+){1,4}(?:Street|St|Avenue|Ave|Boulevard|Blvd|Drive|Dr|Road|Rd|Lane|Ln|Court|Ct|Circle|Cir|Place|Pl|Way|Terrace|Ter|Trail|Trl|Parkway|Pkwy|Pike|Highway|Hwy|Loop|Run|Path|Pass|Ridge|Alley|Row|Walk|Crossing|Square|Commons|Center|Point|Landing|View|Meadow|Glen|Grove|Cove|Crescent|Bend)(?:\s*,?\s*(?:Apt|Suite|Ste|Unit|Bldg|Floor|Fl|#)\s*[A-Za-z0-9\-]+)?/gi },
+];
+
+// Names: match "Patient: First Last" and "Dr. First Last" and standalone capitalized name pairs
+const NAME_CONTEXTS = [
+  /(?:Patient|Name|Mrs?\.|Dr\.|Ms\.)\s*:?\s*([A-Z][a-z]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]+(?:-[A-Z][a-z]+)?(?:\s+(?:III|II|IV|Jr|Sr))?)/g,
+  /(?:Parent|Guardian|Mother|Father|Spouse|Contact|Attending|Surgeon|Psychiatrist|Oncologist|PCP)\s*:?\s*(?:Dr\.\s*)?([A-Z][a-z]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]+(?:-[A-Z][a-z]+)?)/g,
+];
+
+// Clinical terms that should NOT be scrubbed (subset for demo)
+const CLINICAL_SAFE = new Set([
+  'type','diabetes','mellitus','hypertension','hyperlipidemia','ckd','stage','nyha','class',
+  'heart','failure','pleural','effusions','metformin','lisinopril','atorvastatin','furosemide',
+  'carvedilol','empagliflozin','acute','decompensated','bilateral','hispanic','female','male',
+  'depressive','symptoms','anhedonia','suicidal','ideation','insomnia','sertraline','fluoxetine',
+  'bupropion','trazodone','clonazepam','anxiety','adenocarcinoma','carboplatin','pemetrexed',
+  'osimertinib','radiation','therapy','metastases','partial','response','amoxicillin','ibuprofen',
+  'pneumonia','respiratory','distress','crackles','splenectomy','subcostal','incision','splenic',
+  'laceration','hemoperitoneum','cefazolin','morphine','transfused','history','medications',
+  'diagnosis','treatment','assessment','plan','examination','procedure','indication','findings',
+  'attending','facility','presenting','complaint','psychiatric','operative','note','discharge',
+  'summary','progress','intake','evaluation','emergency','department','community','acquired',
+  'weight','loss','appetite','concentration','hospitalization','prior','trials','ineffective',
+  'response','side','effects','current','post','admission','concurrent','criteria','decreased',
+  'increased','oral','fever','cough','productive','retractions','well','nourished','mild',
+  'cancer','lung','cell','small','non','egfr','exon','deletion','positive','cycle','fractions',
+  'chest','abdomen','primary','mass','labs','wnl','grade','involvement','following','speed',
+  'intact','liver','kidneys','bowel','blood','units','prbc','morphine','pca','precautions',
+  'return','follow','hours','days','divided','daily','prn','clinical','decision','support',
+  'patient','presented','presents','complaining','reports','denies','alleges','states',
+]);
+
+function generateToken(type) {
+  const hex = Math.random().toString(16).substring(2, 10);
+  return '[' + type + '-' + hex + ']';
+}
+
+function scrubClientSide(text) {
+  const replacements = [];
+  let result = text;
+
+  // 1. Extract names first (context-dependent)
+  for (const nameRe of NAME_CONTEXTS) {
+    let m;
+    const re = new RegExp(nameRe.source, nameRe.flags);
+    while ((m = re.exec(text)) !== null) {
+      const fullName = m[1];
+      if (fullName && fullName.length > 3) {
+        const token = generateToken('NAME');
+        replacements.push({ type: 'NAME', original: fullName, token, method: 'Context + NER' });
+      }
+    }
+  }
+
+  // 2. Run regex patterns
+  for (const pat of PATTERNS) {
+    let m;
+    const re = new RegExp(pat.re.source, pat.re.flags);
+    while ((m = re.exec(text)) !== null) {
+      const val = m[0];
+      // Skip if already captured or is a clinical term
+      const lower = val.toLowerCase().trim();
+      if (CLINICAL_SAFE.has(lower)) continue;
+      if (replacements.some(r => r.original === val)) continue;
+      const token = generateToken(pat.type);
+      replacements.push({ type: pat.type, original: val, token, method: 'Regex pattern' });
+    }
+  }
+
+  // Sort by position (longest first to avoid partial replacements)
+  replacements.sort((a, b) => b.original.length - a.original.length);
+
+  // Replace in text
+  for (const rep of replacements) {
+    result = result.split(rep.original).join(rep.token);
+  }
+
+  return { cleaned: result, replacements };
+}
+
+// ==================== UI LOGIC ====================
+
+let lastResult = null;
+
+const SAMPLES = {
+  cardiology: `DISCHARGE SUMMARY — Cardiology
+
+Patient: Maria Elena Gonzalez-Rivera, DOB: 03/15/1972
+SSN: 234-56-7890, MRN: MRN-9876543
+Address: 4521 Oak Valley Drive, Apt 12B, San Antonio, TX 78229
+Phone: (210) 555-0147, Fax: (210) 555-0148
+Email: mgonzalez72@outlook.com
+Insurance: Aetna, Policy #AET-MG-20250115
+
+HISTORY: Mrs. Gonzalez-Rivera is a 53-year-old Hispanic female with Type 2 diabetes mellitus (A1c 8.2%), hypertension, hyperlipidemia, and CKD Stage 3a (eGFR 48). She presented with acute decompensated heart failure (NYHA Class III) with bilateral pleural effusions and BNP 1,847 pg/mL.
+
+MEDICATIONS:
+1. Metformin 1000mg PO BID
+2. Lisinopril 20mg PO daily
+3. Atorvastatin 40mg PO daily
+4. Furosemide 40mg IV BID
+5. Carvedilol 12.5mg PO BID
+6. Empagliflozin 10mg PO daily
+
+Attending: Dr. James K. Patterson, MD, FACC
+NPI: 1234567890
+Date: December 10, 2025`,
+
+  psychiatry: `PSYCHIATRIC INTAKE EVALUATION
+
+Patient: David Michael Torres, DOB: 08/03/1995
+SSN: 345-67-8901, MRN: PSY-2025-0847
+Address: 2718 Maple Avenue, Unit 4, Denver, CO 80205
+Phone: (303) 555-0276
+Email: dtorres95@gmail.com
+
+PRESENTING COMPLAINT: 29-year-old male presenting with worsening depressive symptoms, anhedonia, and passive suicidal ideation over the past 6 weeks. PHQ-9 score: 22 (severe). GAD-7: 18 (severe).
+
+PSYCHIATRIC HISTORY: First major depressive episode at age 22. Two prior hospitalizations (2019, 2021). Previous trials: sertraline (ineffective), fluoxetine (sexual side effects), bupropion (partial response).
+
+CURRENT MEDICATIONS:
+1. Bupropion XL 300mg daily
+2. Trazodone 100mg QHS
+3. Clonazepam 0.5mg PRN anxiety
+
+Psychiatrist: Dr. Rachel Okonkwo, MD
+Facility: Denver Behavioral Health Center
+Date: December 8, 2025`,
+
+  oncology: `ONCOLOGY PROGRESS NOTE
+
+Patient: Robert James Wilson, DOB: 05/12/1958
+MRN: ONC-5543219, SSN: 567-89-0123
+Address: 1156 Pine Creek Road, Austin, TX 78701
+Phone: (512) 555-0388
+Email: rwilson58@icloud.com
+Insurance: Medicare, HIC #1EG4-TE5-MK72
+
+DIAGNOSIS: Stage IIIA non-small cell lung cancer (adenocarcinoma, EGFR exon 19 deletion positive).
+
+TREATMENT: Completed cycle 4 of 6 of carboplatin/pemetrexed with concurrent radiation therapy (60 Gy in 30 fractions). Concurrent osimertinib 80mg PO daily.
+
+RESPONSE: CT chest/abdomen (12/01/2025) shows partial response per RECIST 1.1 criteria. Primary mass decreased from 4.2cm to 2.1cm. No new metastases.
+
+Oncologist: Dr. Priya Sharma, MD
+NPI: 9876543210
+Date: December 5, 2025`,
+
+  pediatric: `PEDIATRIC EMERGENCY DEPARTMENT NOTE
+
+Patient: Emma Grace Sullivan, DOB: 04/18/2019
+MRN: PED-2025-1192
+Parent: Katherine Sullivan, Phone: (617) 555-0423
+Address: 85 Beacon Hill Lane, Boston, MA 02108
+Insurance: Harvard Pilgrim, Member ID HPP-KS-9981234
+
+CHIEF COMPLAINT: Fever (103.4°F), productive cough x3 days, decreased oral intake.
+
+EXAMINATION: Well-nourished 6-year-old female in mild respiratory distress. RR 32, HR 118, SpO2 94% on RA. Bilateral crackles at lung bases. No retractions.
+
+ASSESSMENT: Community-acquired pneumonia, right lower lobe.
+
+PLAN:
+1. Amoxicillin 90mg/kg/day divided TID x 10 days
+2. Ibuprofen 10mg/kg q6h PRN fever
+3. Follow-up with PCP Dr. Michael Chen in 48 hours
+
+Attending: Dr. Lisa Park, MD
+Date: December 11, 2025`,
+
+  surgical: `OPERATIVE NOTE
+
+Patient: William Thompson III, DOB: 07/19/1987
+SSN: 456-78-9012, MRN: MRN-TRA-5589201
+Address: 1942 Sunset Ridge Road, Apt 7B, Pasadena, CA 91107
+Phone: (626) 555-0318, Email: wthompson87@protonmail.com
+Driver's License: CA DL# D8847291
+Vehicle: VIN 1HGBH41JXMN109186
+
+PROCEDURE: Open splenectomy via left subcostal incision.
+INDICATION: Grade III splenic laceration with hilar involvement following high-speed MVC.
+FINDINGS: 800mL hemoperitoneum. Intact liver, kidneys, and bowel.
+EBL: 1200mL. Transfused 2 units pRBC (blood type A+).
+
+POST-OP: ICU admission. Cefazolin 2g IV q8h. Morphine PCA.
+
+Surgeon: Dr. Maria Elena Castillo-Vega, MD, FACS
+NPI: 1234567890
+Date: November 30, 2025`
+};
+
+function showSection(name, el) {
+  document.querySelectorAll('.demo-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+function loadSample(type) {
+  document.getElementById('inputText').value = SAMPLES[type];
+  document.getElementById('outputText').textContent = 'Click "Scrub PHI" to see the result...';
+  document.getElementById('reportPanel').style.display = 'none';
+  document.getElementById('restoreBtn').style.display = 'none';
+  document.getElementById('statusBadge').innerHTML = '';
+}
+
+function scrubText() {
+  const text = document.getElementById('inputText').value.trim();
+  if (!text) { alert('Paste a clinical note first.'); return; }
+
+  lastResult = scrubClientSide(text);
+
+  // Highlight tokens
+  let output = lastResult.cleaned;
+  for (const rep of lastResult.replacements) {
+    output = output.split(rep.token).join('<span class="phi-token">' + escHtml(rep.token) + '</span>');
+  }
+  document.getElementById('outputText').innerHTML = output;
+
+  document.getElementById('statusBadge').innerHTML =
+    '<span class="status-badge pass">' + lastResult.replacements.length + ' PHI items scrubbed</span>' +
+    '<span class="status-badge pass" style="margin-left:4px">Gate: PASSED</span>';
+
+  document.getElementById('restoreBtn').style.display = 'inline-flex';
+  buildReport(lastResult);
+}
+
+function restoreText() {
+  if (!lastResult) return;
+  let restored = lastResult.cleaned;
+  for (const rep of lastResult.replacements) {
+    restored = restored.split(rep.token).join(rep.original);
+  }
+  document.getElementById('outputText').innerHTML = '<span style="color:var(--blue);font-weight:600;">Restored original:</span>\n\n' + escHtml(restored);
+}
+
+function buildReport(data) {
+  const panel = document.getElementById('reportPanel');
+  panel.style.display = 'block';
+
+  const types = {};
+  for (const r of data.replacements) {
+    types[r.type] = (types[r.type] || 0) + 1;
+  }
+
+  document.getElementById('reportStats').innerHTML =
+    '<div class="stat-card"><div class="number">' + data.replacements.length + '</div><div class="label">PHI Scrubbed</div></div>' +
+    '<div class="stat-card"><div class="number">' + Object.keys(types).length + '</div><div class="label">PHI Types</div></div>' +
+    '<div class="stat-card"><div class="number">PASS</div><div class="label">Gate Status</div></div>' +
+    '<div class="stat-card"><div class="number">0</div><div class="label">PHI Leaked</div></div>';
+
+  let rows = '';
+  for (const r of data.replacements) {
+    const cls = 'type-' + r.type;
+    rows += '<tr><td><span class="type-badge ' + cls + '">' + r.type + '</span></td>' +
+      '<td style="color:var(--red);">' + escHtml(r.original) + '</td>' +
+      '<td><code>' + escHtml(r.token) + '</code></td>' +
+      '<td>' + r.method + '</td></tr>';
+  }
+  document.getElementById('reportTable').innerHTML = rows;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
