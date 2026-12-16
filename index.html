@@ -353,7 +353,7 @@ footer .container {
 }
 footer a { color: var(--gray-500); }
 footer a:hover { color: var(--gray-700); }
-.footer-links { display: flex; gap: 24px; }
+.footer-links { display: flex; flex-wrap:wrap; gap: 24px; }
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -756,7 +756,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <h3>Individual</h3>
         <div class="desc">Clinicians &amp; solo practitioners</div>
         <div class="price">$29<span>/mo</span></div>
-        <div class="period">or $290/year (save 17%)</div>
+        <div class="period">Monthly after 14 days</div>
         <ul>
           <li>Everything in Free</li>
           <li>AES-256-GCM encrypted vault</li>
@@ -766,14 +766,17 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <li>Live vocabulary updates</li>
           <li>Email support (48h response)</li>
         </ul>
-        <a href="#" class="btn btn-primary">Start 14-day trial</a>
+        <form method="post" action="https://billing.phishield.dev/checkout/individual">
+          <p>Card required. Renews automatically unless canceled before the trial ends. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Start 14-day trial</button>
+        </form>
       </div>
       <div class="price-card featured">
         <div class="badge">Most popular</div>
         <h3>Team</h3>
         <div class="desc">Departments &amp; clinical teams</div>
         <div class="price">$99<span>/seat/mo</span></div>
-        <div class="period">Billed annually &middot; Min 3 seats</div>
+        <div class="period">3 seats · $3,564 annually after 14 days</div>
         <ul>
           <li>Everything in Individual</li>
           <li>Centralized admin dashboard</li>
@@ -783,7 +786,10 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <li>SSO / SAML integration</li>
           <li>Priority support (4h response)</li>
         </ul>
-        <a href="#" class="btn btn-primary">Start team trial</a>
+        <form method="post" action="https://billing.phishield.dev/checkout/team">
+          <p>Card required. Renews automatically unless canceled before the trial ends. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Start team trial</button>
+        </form>
       </div>
       <div class="price-card">
         <h3>Enterprise</h3>
@@ -819,6 +825,11 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
   <div class="container">
     <div>&copy; 2026 PHI Shield. All rights reserved.</div>
     <div class="footer-links">
+      <a href="mailto:roni@phishield.dev">Contact</a>
+      <a href="mailto:support@phishield.dev">Support</a>
+      <a href="https://billing.phishield.dev/manage">Manage subscription</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
       <a href="https://pypi.org/project/phi-shield/" target="_blank">PyPI</a>
       <a href="https://phishield.dev">Home</a>
     </div>

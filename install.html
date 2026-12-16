@@ -146,6 +146,7 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
           <div class="step-num">2</div>
           <div class="step-content">
             <h3>Start the server</h3>
+            <p>Generate a private API key with <code>python -c "import secrets; print(secrets.token_urlsafe(32))"</code>. Set <code>PHI_SHIELD_API_KEY</code> in your server and client environments and enter the same key in the Chrome extension. For paid features set <code>PHI_SHIELD_LICENSE_KEY</code> from your welcome email on the server. Restart after changes.</p>
             <pre>phi-shield serve</pre>
             <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code>. Open <code>/docs</code> for the interactive API playground.</p>
           </div>
@@ -155,7 +156,8 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
           <div class="step-content">
             <h3>Point your LLM client at it</h3>
             <pre><span class="comment"># OpenAI example — change one line:</span>
-client = OpenAI(base_url="http://localhost:8420/v1/openai")</pre>
+import os
+client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key": os.environ["PHI_SHIELD_API_KEY"]})</pre>
             <p style="margin-top:8px;">That's it. Every request is scrubbed. Every response is restored.</p>
           </div>
         </div>
