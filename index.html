@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHI Shield - HIPAA-compliant AI without the risk</title>
-<meta name="description" content="Strip all Protected Health Information before it reaches any LLM. Chrome extension, desktop app, and API proxy. PHI never leaves your machine.">
+<title>PHI Shield | Local identifier detection for AI workflows</title>
+<meta name="description" content="Test local pseudonymization with synthetic data before connecting a clinical workflow to an AI model.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -400,8 +400,8 @@ footer a:hover { color: var(--gray-700); }
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5.5L13 7L8.5 8.5L7 13L5.5 8.5L1 7L5.5 5.5L7 1Z" fill="currentColor"/></svg>
       Zero PHI leaks. Verified every request.
     </div>
-    <h1>Use any AI model.<br><span>PHI never leaves your machine.</span></h1>
-    <p>PHI Shield intercepts every message to ChatGPT, Claude, Gemini, and Perplexity. It strips all patient identifiers, preserves clinical context, and restores them in the response. Works in your browser, on your desktop, and through the API.</p>
+<h1>Review AI prompts.<br><span>Protect patient identifiers.</span></h1>
+<p>PHI Shield replaces detected identifiers with tokens before sending prompts to supported AI providers. It restores matching tokens in responses. Detection can miss sensitive details. Use synthetic examples for this evaluation.</p>
     <div class="hero-buttons">
       <a href="install.html" class="btn btn-primary btn-lg">Install now</a>
       <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works</a>
@@ -420,8 +420,8 @@ footer a:hover { color: var(--gray-700); }
         <div class="label">Geographic locations detected</div>
       </div>
       <div class="hero-stat">
-        <div class="num">100%</div>
-        <div class="label">PHI scrub rate (tested)</div>
+<div class="num">AES-256</div>
+<div class="label">Vault encryption</div>
       </div>
     </div>
   </div>
@@ -467,7 +467,7 @@ footer a:hover { color: var(--gray-700); }
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
         </div>
         <h3>API Proxy</h3>
-        <p>Drop-in reverse proxy for OpenAI, Anthropic, Azure OpenAI, and Vertex AI. Change one URL and your existing code is HIPAA-ready.</p>
+<p>Test the proxy with OpenAI, Anthropic, Azure OpenAI and Vertex AI. Review each provider’s privacy terms and configuration.</p>
         <div class="supported">
           <span class="tag">OpenAI</span>
           <span class="tag">Anthropic</span>
@@ -638,7 +638,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3>4-stage detection pipeline</h3>
-        <p>Regex patterns, spaCy NER, census blocklists, and a verification gate that catches what the other three miss. Zero residual risk.</p>
+<p>Pattern rules, name lists, optional entity recognition and verification checks work together. Review results before sharing.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">
@@ -703,27 +703,27 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
 <section class="compliance" id="compliance">
   <div class="container">
     <div class="section-label">Regulatory</div>
-    <div class="section-title">HIPAA compliance by design</div>
-    <div class="section-subtitle">PHI Shield's architecture aligns with HIPAA Safe Harbor de-identification and the Security Rule's transmission requirements.</div>
+<div class="section-title">Privacy controls and their limits</div>
+<div class="section-subtitle">Your organization must assess its use case, provider agreements and safeguards before processing patient data.</div>
     <div class="compliance-grid">
       <div class="compliance-card">
-        <h3>PHI stays local</h3>
-        <p>All scrubbing happens on your machine before any data leaves. The LLM only sees pseudonymized tokens. Original PHI is stored in an encrypted local vault, never transmitted.</p>
+<h3>Local processing</h3>
+<p>The proxy encrypts stored mappings. Prompt text that passes filtering reaches the configured provider.</p>
         <div class="cite">45 CFR &sect; 164.514(a) &mdash; De-identification standard</div>
       </div>
       <div class="compliance-card">
         <h3>Safe Harbor method</h3>
-        <p>PHI Shield removes all 18 HIPAA identifier types defined under the Safe Harbor method. The verification gate ensures nothing slips through.</p>
+<p>Use the HIPAA identifier categories to guide review. Automated pseudonymization alone cannot establish Safe Harbor de-identification.</p>
         <div class="cite">45 CFR &sect; 164.514(b)(2) &mdash; Safe Harbor implementation</div>
       </div>
       <div class="compliance-card">
         <h3>Encrypted in transit</h3>
-        <p>Even scrubbed text travels over TLS. If a token were ever missed, the encrypted channel satisfies the Security Rule's transmission security standard.</p>
+<p>Use HTTPS for provider connections. Encryption protects data in transit. Recipients can still read content sent to them.</p>
         <div class="cite">45 CFR &sect; 164.312(e)(1) &mdash; Transmission security</div>
       </div>
       <div class="compliance-card">
         <h3>Tamper-evident audit</h3>
-        <p>SHA-256 hash chain on every operation. Every scrub and restore action is logged and verifiable. Admin dashboard provides full audit trail.</p>
+<p>Review audit coverage, access and retention settings for your deployment.</p>
         <div class="cite">45 CFR &sect; 164.312(b) &mdash; Audit controls</div>
       </div>
     </div>
@@ -764,11 +764,11 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <li>Evidence PDF export</li>
           <li>Custom vocabulary allowlist</li>
           <li>Live vocabulary updates</li>
-          <li>Email support (48h response)</li>
+          <li>Email support</li>
         </ul>
         <form method="post" action="https://billing.phishield.dev/checkout/individual">
-          <p>Card required. Renews automatically unless canceled before the trial ends. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
-          <button type="submit" class="btn btn-primary">Start 14-day trial</button>
+          <p>Sandbox only. Test cards only. No real charges. One 14-day test per plan for the configured billing inbox. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Test Individual checkout</button>
         </form>
       </div>
       <div class="price-card featured">
@@ -776,19 +776,19 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <h3>Team</h3>
         <div class="desc">Departments &amp; clinical teams</div>
         <div class="price">$99<span>/seat/mo</span></div>
-        <div class="period">3 seats · $3,564 annually after 14 days</div>
+<div class="period">$1,188 per seat annually · 3 seats minimum ($3,564)</div>
         <ul>
           <li>Everything in Individual</li>
           <li>Centralized admin dashboard</li>
           <li>Team-wide allowlist management</li>
           <li>Learning feedback loop</li>
           <li>Regulatory intelligence feed</li>
-          <li>SSO / SAML integration</li>
-          <li>Priority support (4h response)</li>
+          <li>Tenant API keys</li>
+          <li>Priority support</li>
         </ul>
         <form method="post" action="https://billing.phishield.dev/checkout/team">
-          <p>Card required. Renews automatically unless canceled before the trial ends. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
-          <button type="submit" class="btn btn-primary">Start team trial</button>
+          <p>Sandbox only. Test cards only. No real charges. One 14-day test per plan for the configured billing inbox. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Test Team checkout</button>
         </form>
       </div>
       <div class="price-card">
@@ -799,11 +799,11 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <ul>
           <li>Everything in Team</li>
           <li>On-premise deployment</li>
-          <li>SOC 2 Type II &amp; HITRUST ready</li>
+<li>Discuss audit and compliance needs</li>
           <li>BAA execution</li>
           <li>EHR integration support</li>
           <li>Dedicated success manager</li>
-          <li>SLA &middot; 99.9% uptime guarantee</li>
+<li>Discuss service availability requirements</li>
         </ul>
         <a href="mailto:sales@phishield.dev" class="btn btn-outline">Contact sales</a>
       </div>
