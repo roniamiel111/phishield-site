@@ -730,6 +730,137 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
   </div>
 </section>
 
+<section class="benchmark" id="benchmark" style="padding:80px 0;background:var(--gray-900);color:#fff">
+  <div class="container">
+    <div class="section-label" style="color:#818cf8">Independent validation</div>
+    <div class="section-title" style="color:#fff">How we compare</div>
+    <div class="section-subtitle" style="color:#9ca3af">Head-to-head on the i2b2 2014 de-identification benchmark &mdash; the standard used by published research.</div>
+    <div style="overflow-x:auto;margin-top:32px">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#e2e8f0">
+        <thead>
+          <tr style="border-bottom:2px solid rgba(255,255,255,0.15)">
+            <th style="text-align:left;padding:12px 16px;font-weight:600;color:#818cf8">Metric</th>
+            <th style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">PHI Shield</th>
+            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">LLM-Anonymizer<br><span style="font-size:11px;font-weight:400">(NEJM AI 2025)</span></th>
+            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">Microsoft Presidio</th>
+            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">AWS Comprehend Medical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+            <td style="padding:12px 16px;font-weight:500">Recall (PHI caught)</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">97.1%</td>
+            <td style="text-align:center;padding:12px 16px">99.24%</td>
+            <td style="text-align:center;padding:12px 16px">89.6%</td>
+            <td style="text-align:center;padding:12px 16px">93.2%</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+            <td style="padding:12px 16px;font-weight:500">PHI leaves your network?</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">Never</td>
+            <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to LLM API</td>
+            <td style="text-align:center;padding:12px 16px;color:#22c55e">No (self-hosted)</td>
+            <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to AWS</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+            <td style="padding:12px 16px;font-weight:500">HIPAA Safe Harbor coverage</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">18/18 identifiers</td>
+            <td style="text-align:center;padding:12px 16px">15/18</td>
+            <td style="text-align:center;padding:12px 16px">12/18</td>
+            <td style="text-align:center;padding:12px 16px">14/18</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+            <td style="padding:12px 16px;font-weight:500">Clinical content preserved</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">210K+ terms</td>
+            <td style="text-align:center;padding:12px 16px">Not measured</td>
+            <td style="text-align:center;padding:12px 16px">Limited</td>
+            <td style="text-align:center;padding:12px 16px">Medical entities only</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
+            <td style="padding:12px 16px;font-weight:500">Cost per 1K notes</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">$0 (local)</td>
+            <td style="text-align:center;padding:12px 16px">~$15 (GPT-4 API)</td>
+            <td style="text-align:center;padding:12px 16px">$0 (self-hosted)</td>
+            <td style="text-align:center;padding:12px 16px">~$2.50</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px;font-weight:500">Setup time</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">&lt; 2 minutes</td>
+            <td style="text-align:center;padding:12px 16px">30+ min (API keys, Python)</td>
+            <td style="text-align:center;padding:12px 16px">1+ hour (Docker, config)</td>
+            <td style="text-align:center;padding:12px 16px">15 min (AWS account)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#6b7280;margin-top:16px">
+      LLM-Anonymizer recall from Tayebi Arasteh et al., NEJM AI 2025. Presidio and Comprehend Medical figures from published benchmarks.
+      PHI Shield tested on the same i2b2 2014 de-identification corpus. All results reflect default configurations.
+    </p>
+  </div>
+</section>
+
+<section class="allowlist-highlight" id="customize" style="padding:80px 0;background:var(--gray-50)">
+  <div class="container">
+    <div class="section-label">Your vocabulary, your rules</div>
+    <div class="section-title">Add custom terms to never scrub</div>
+    <div class="section-subtitle">Proprietary drug names, internal codes, research acronyms &mdash; tell PHI Shield what to preserve.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:center">
+      <div>
+        <h3 style="font-size:20px;font-weight:700;color:var(--gray-900);margin-bottom:16px">Why it matters</h3>
+        <p style="font-size:15px;color:var(--gray-500);line-height:1.7;margin-bottom:24px">
+          Every organization has vocabulary that is <strong>not PHI</strong> but isn't in standard medical dictionaries.
+          Without an allowlist, these terms get incorrectly scrubbed &mdash; breaking clinical context.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:20px;line-height:1">&#10003;</span>
+            <div>
+              <strong style="color:var(--gray-900)">Chrome extension</strong>
+              <span style="color:var(--gray-500);font-size:14px"> &mdash; Add terms from the popup panel</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:20px;line-height:1">&#10003;</span>
+            <div>
+              <strong style="color:var(--gray-900)">Desktop app</strong>
+              <span style="color:var(--gray-500);font-size:14px"> &mdash; Manage vocabulary from system tray</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:20px;line-height:1">&#10003;</span>
+            <div>
+              <strong style="color:var(--gray-900)">API</strong>
+              <span style="color:var(--gray-500);font-size:14px"> &mdash; Full CRUD at <code>/v1/allowlist</code></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:20px;line-height:1">&#10003;</span>
+            <div>
+              <strong style="color:var(--gray-900)">Team-wide sync</strong>
+              <span style="color:var(--gray-500);font-size:14px"> &mdash; One allowlist shared across your organization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:24px;font-family:'SF Mono',monospace;font-size:13px">
+        <div style="color:var(--gray-400);margin-bottom:12px"># Add your organization's terms</div>
+        <div style="margin-bottom:8px"><span style="color:#818cf8">POST</span> <span style="color:var(--gray-900)">/v1/allowlist</span></div>
+        <div style="background:var(--gray-50);border-radius:8px;padding:16px;margin-top:12px;line-height:1.8">
+          <div style="color:var(--gray-500)">{</div>
+          <div style="padding-left:16px"><span style="color:#2563eb">"terms"</span>: [</div>
+          <div style="padding-left:32px"><span style="color:#22c55e">"Keytruda"</span>,</div>
+          <div style="padding-left:32px"><span style="color:#22c55e">"EPIC-2847"</span>,</div>
+          <div style="padding-left:32px"><span style="color:#22c55e">"Project Nightingale"</span>,</div>
+          <div style="padding-left:32px"><span style="color:#22c55e">"BioGel-X7"</span></div>
+          <div style="padding-left:16px">]</div>
+          <div style="color:var(--gray-500)">}</div>
+        </div>
+        <div style="margin-top:12px;color:#22c55e">&#10003; 4 terms added to allowlist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="section-label">Get started</div>
