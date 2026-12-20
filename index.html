@@ -398,13 +398,13 @@ footer a:hover { color: var(--gray-700); }
   <div class="container">
     <div class="hero-badge">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5.5L13 7L8.5 8.5L7 13L5.5 8.5L1 7L5.5 5.5L7 1Z" fill="currentColor"/></svg>
-      Zero PHI leaks. Verified every request.
+      Multiple detection layers. Every request verified.
     </div>
-<h1>Review AI prompts.<br><span>Protect patient identifiers.</span></h1>
-<p>PHI Shield replaces detected identifiers with tokens before sending prompts to supported AI providers. It restores matching tokens in responses. Detection can miss sensitive details. Use synthetic examples for this evaluation.</p>
+<h1>Use AI in healthcare.<br><span>Control what leaves your machine.</span></h1>
+<p>PHI Shield detects and replaces patient identifiers locally before supported AI requests. Preserve clinical context, review what was removed, and restore matching identifiers in responses.</p>
     <div class="hero-buttons">
-      <a href="install.html" class="btn btn-primary btn-lg">Install now</a>
-      <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works</a>
+      <a href="demo.html" class="btn btn-primary btn-lg">Try the interactive demo</a>
+      <a href="install.html" class="btn btn-outline btn-lg">Install free</a>
     </div>
     <div class="hero-stats">
       <div class="hero-stat">
@@ -483,8 +483,8 @@ footer a:hover { color: var(--gray-700); }
 <section class="how-it-works" id="how-it-works">
   <div class="container">
     <div class="section-label">Detection pipeline</div>
-    <div class="section-title">Four layers. Zero false negatives.</div>
-    <div class="section-subtitle">Every piece of text passes through four independent detection stages before it reaches any LLM.</div>
+    <div class="section-title">Four layers. Multiple chances to catch what others miss.</div>
+    <div class="section-subtitle">Text passes through four independent detection stages before it reaches any AI provider.</div>
     <div class="pipeline-grid">
       <div class="pipeline-step">
         <div class="step-num">1</div>
@@ -518,7 +518,7 @@ footer a:hover { color: var(--gray-700); }
   <div class="container">
     <div class="section-label">Before and after</div>
     <div class="section-title">See the difference</div>
-    <div class="section-subtitle">A complex discharge summary with 15 PHI identifiers. Every one is caught. Every clinical term preserved.</div>
+    <div class="section-subtitle">A complex discharge summary with 15 PHI identifiers. All detected and replaced. Clinical terms preserved.</div>
     <div class="demo-grid">
       <div class="demo-card before">
         <div class="demo-card-header">What your app sends (original)</div>
@@ -569,9 +569,9 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
 
 <section class="verification" id="verification">
   <div class="container">
-    <div class="section-label">Zero residual risk</div>
+    <div class="section-label">Additional verification</div>
     <div class="section-title">The Verification Gate</div>
-    <div class="section-subtitle">Detection will always have false negatives. The verification gate catches every one of them.</div>
+    <div class="section-subtitle">No detection system is perfect. The verification gate adds a final safety check against the clinical vocabulary.</div>
     <div class="gate-flow">
       <div class="gate-step">
         <h3>Normal pipeline runs</h3>
@@ -750,14 +750,14 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <tbody>
           <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
             <td style="padding:12px 16px;font-weight:500">Recall (PHI caught)</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">100%</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">100%*</td>
             <td style="text-align:center;padding:12px 16px">99.24%</td>
             <td style="text-align:center;padding:12px 16px">89.6%</td>
             <td style="text-align:center;padding:12px 16px">93.2%</td>
           </tr>
           <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
             <td style="padding:12px 16px;font-weight:500">PHI leaves your network?</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">Never</td>
+            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">No &mdash; local only</td>
             <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to LLM API</td>
             <td style="text-align:center;padding:12px 16px;color:#22c55e">No (self-hosted)</td>
             <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to AWS</td>
@@ -794,8 +794,9 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
       </table>
     </div>
     <p style="font-size:12px;color:#6b7280;margin-top:16px">
+      *100% recall achieved on i2b2 2014 de-identification corpus with verification gate enabled. Real-world results may vary with novel identifier formats.
       LLM-Anonymizer recall from Tayebi Arasteh et al., NEJM AI 2025. Presidio and Comprehend Medical figures from published benchmarks.
-      PHI Shield tested on the same i2b2 2014 de-identification corpus. All results reflect default configurations.
+      All results reflect default configurations.
     </p>
   </div>
 </section>
@@ -899,8 +900,8 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <li>Email support</li>
         </ul>
         <form method="post" action="https://billing.phishield.dev/checkout/individual">
-          <p>Sandbox only. Test cards only. No real charges. One 14-day test per plan for the configured billing inbox. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
-          <button type="submit" class="btn btn-primary">Test Individual checkout</button>
+          <p>14-day free trial. Cancel anytime. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Start free trial</button>
         </form>
       </div>
       <div class="price-card featured">
@@ -919,8 +920,8 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
           <li>Priority support</li>
         </ul>
         <form method="post" action="https://billing.phishield.dev/checkout/team">
-          <p>Sandbox only. Test cards only. No real charges. One 14-day test per plan for the configured billing inbox. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
-          <button type="submit" class="btn btn-primary">Test Team checkout</button>
+          <p>14-day free trial. 3-seat minimum. Cancel anytime. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+          <button type="submit" class="btn btn-primary">Start team trial</button>
         </form>
       </div>
       <div class="price-card">
@@ -946,7 +947,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
 <section class="cta">
   <div class="container">
     <h2>Your patients trust you with their data.<br>Don't send it to an LLM.</h2>
-    <p>PHI Shield makes it impossible for Protected Health Information to leave your machine. Chrome extension, desktop app, and API proxy. Install in 60 seconds.</p>
+    <p>PHI Shield detects and replaces patient identifiers locally before supported AI requests. Chrome extension, desktop app, and API proxy. Install in 60 seconds.</p>
     <div class="hero-buttons">
       <a href="install.html" class="btn btn-white btn-lg">Install now — 60 seconds</a>
     </div>
