@@ -139,7 +139,9 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
           <div class="step-num">1</div>
           <div class="step-content">
             <h3>Install from PyPI</h3>
-            <pre>pip install phi-shield</pre>
+            <pre>pip install phi-shield spacy
+python -m spacy download en_core_web_sm</pre>
+            <p style="margin-top:8px;">spaCy adds the name-recognition stage. Without it, names that are also ordinary words (for example "Mark") can pass through untokenized.</p>
           </div>
         </div>
         <div class="step">
@@ -159,7 +161,7 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
             <pre><span class="comment"># OpenAI example — change one line:</span>
 import os
 client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key": os.environ["PHI_SHIELD_API_KEY"]})</pre>
-            <p style="margin-top:8px;">That's it. Every request is scrubbed. Every response is restored.</p>
+            <p style="margin-top:8px;">Supported text fields are pseudonymized before the request leaves your machine, and matching tokens are restored in the response. Text that survives filtering can reach the provider, so review output and use synthetic data while evaluating.</p>
           </div>
         </div>
       </div>
@@ -190,7 +192,7 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
           <div class="step-content">
             <h3>Or download directly</h3>
             <p>Prefer a standalone installer? Download from <a href="https://github.com/roniamiel111/phishield-site/releases" target="_blank">GitHub Releases</a>:</p>
-            <p style="margin-top:4px;"><strong>Windows:</strong> <code>PHIShield-Setup.exe</code></p>
+            <p style="margin-top:4px;"><strong>Windows:</strong> <a href="https://github.com/roniamiel111/phishield-site/releases/download/v0.2.0/PHI.Shield.Setup.0.1.0.exe"><code>PHI.Shield.Setup.0.1.0.exe</code></a> (release v0.2.0)</p>
             <p style="font-size:12px;color:#94a3b8;margin-top:4px;">macOS and Linux installers coming soon.</p>
           </div>
         </div>
@@ -220,18 +222,17 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-content">
-            <h3>One command</h3>
-            <pre>docker compose up -d</pre>
-            <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code> with persistent storage, health checks, and auto-restart.</p>
+            <h3>Run the published package in a container</h3>
+            <pre>docker run --rm -p 127.0.0.1:8420:8420 -e PHI_SHIELD_API_KEY=change-me \
+  python:3.12-slim sh -c "pip install phi-shield==0.2.0 &amp;&amp; phi-shield serve --host 0.0.0.0 --port 8420"</pre>
+            <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code>. The vault is ephemeral by default; configure persistent storage and a master key before relying on restart recovery.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-content">
-            <h3>Or build from source</h3>
-            <pre>git clone https://github.com/roniamiel111/PHIShield.git
-cd PHIShield
-docker compose up -d --build</pre>
+            <h3>Kubernetes, Terraform or a hardened image</h3>
+            <p>Helm and Terraform templates are not public yet. <a href="mailto:support@phishield.dev">Email support</a> for deployment templates and the supported-version matrix.</p>
           </div>
         </div>
       </div>
