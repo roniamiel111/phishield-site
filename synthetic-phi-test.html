@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing PHI detection with synthetic clinical text | PHI Shield</title>
+<meta name="description" content="Check for missed identifiers, lost clinical terms and token restoration errors using a fictional note in a local PHI Shield evaluation.">
+<style>
+body{margin:0;background:#f5f9fc;color:#142e46;font:18px/1.6 system-ui,sans-serif}main{max-width:690px;margin:auto;padding:36px 6vw 64px}a{color:#006764;font-weight:650}header{border-bottom:1px solid #bfd6df;padding-bottom:18px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:1.25em;margin-top:30px}blockquote{background:white;margin:20px 0;border-left:4px solid #007970;padding:20px;font-family:monospace}small{color:#496777}footer{margin-top:40px;border-top:1px solid #bfd6df;padding-top:20px}
+</style></head><body><main>
+<header><a href="/">PHI Shield</a> &nbsp; / &nbsp; Developer guides</header>
+<h1>What survives a clinical text round trip?</h1>
+<p>A filter can hide an identifier and still remove a diagnosis code your application needs. Test both outcomes before connecting a model provider.</p>
+<p><strong>Use synthetic data only.</strong> Start with this fictional example in a local test environment.</p>
+<blockquote>SAMPLE PERSON, ID TEST-0001. Codes E11.9 and I10. Follow up in two weeks.</blockquote>
+<h2>1. Set expectations before you run the filter</h2>
+<p>Mark the name and ID for replacement. Mark both codes and the follow-up interval for preservation. Keep the expected results separate from the output.</p>
+<h2>2. Inspect the cleaned text</h2>
+<p>Follow the <a href="https://pypi.org/project/phi-shield/">local setup instructions</a> and use the local cleaning operation. Check for identifiers that remain, including fragments. Then compare the codes and timing word for word. Record missed identifiers separately from lost clinical details.</p>
+<h2>3. Restore the matching tokens</h2>
+<p>Use the same session to restore the cleaned text. Compare it with the original. Try again with a line break before the ID. If the result changes, record the package version and the formatting change so you can reproduce it.</p>
+<p>Detection can miss identifiers. A successful example does not establish de-identification or regulatory compliance.</p>
+<footer><a href="/#pricing">Explore PHI Shield plans</a> &nbsp; · &nbsp; <a href="/privacy.html">Privacy</a></footer>
+</main></body></html>
