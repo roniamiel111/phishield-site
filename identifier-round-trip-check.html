@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the middle step • PHI Shield</title>
+<style>
+body{margin:auto;padding:5vh 6vw;max-width:44rem;background:#f3f7fb;color:#102940;font:1.08rem/1.55 system-ui}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:.6em 0}
+header,a,summary{font-weight:700;color:#006059}article{background:white;border-left:.3rem solid #057668;padding:1rem 1.4rem;margin:1.25rem 0}
+p{margin:.6em 0}summary{cursor:pointer}details{padding:.85em 0;border-bottom:1px solid #acc1cb}footer{margin-top:1.5em;font-size:.93rem}
+</style>
+<header>PHI SHIELD &nbsp; / &nbsp; SYNTHETIC EXERCISE</header>
+<h1>Can a test pass when an identifier slips through?</h1>
+<p>Compare these fictional examples. These are illustrative strings, not measured product results.</p>
+<article><strong>Original</strong><p>Case TEST-007. Review in 14 days.</p><strong>Intermediate text</strong><p>Case TEST-007. Review in 14 days.</p><strong>Restored text</strong><p>Case TEST-007. Review in 14 days.</p></article>
+<details><summary>Did restoration match?</summary>Yes. The last line matches the first, character for character.</details>
+<details><summary>Was the case identifier replaced?</summary>No. TEST-007 remained visible in the middle line. A test that checks restoration alone would miss this.</details>
+<details><summary>Did useful context survive?</summary>Yes. The 14-day interval remains. Score context preservation separately from identifier removal.</details>
+<footer><a href="https://phishield.dev/python-phi-detection.html" target="_blank" rel="noopener noreferrer">Try the local Python walkthrough ↗</a> · <a href="https://phishield.dev/resources.html" target="_blank" rel="noopener noreferrer">All guides</a><p>Use synthetic text only. This static exercise processes no data and cannot establish compliance.</p></footer>
+</html>
