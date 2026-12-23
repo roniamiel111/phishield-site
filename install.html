@@ -115,8 +115,8 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-content">
-            <h3>Use any LLM</h3>
-            <p>Open ChatGPT, Claude, Gemini, Perplexity, Mistral, HuggingChat, or Poe. Type a clinical note with PHI. The extension scrubs it automatically before it leaves your browser.</p>
+            <h3>Connect the local service</h3>
+            <p>Follow the <a href="#local-server">local server instructions</a> below. Enter the same private PHI_SHIELD_API_KEY in the extension’s API key field. Test with fictional text on a supported site. Review the result before sharing anything.</p>
           </div>
         </div>
         <div class="note">Coming soon: one-click install from the Chrome Web Store. No developer mode needed.</div>
@@ -147,7 +147,7 @@ python -m spacy download en_core_web_sm</pre>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-content">
-            <h3>Start the server</h3>
+            <h3 id="local-server">Start the server</h3>
             <p>Generate a private API key with <code>python -c "import secrets; print(secrets.token_urlsafe(32))"</code>. Set <code>PHI_SHIELD_API_KEY</code> in your server and client environments and enter the same key in the Chrome extension. For paid features set <code>PHI_SHIELD_LICENSE_KEY</code> from your welcome email on the server. Restart after changes.</p>
             <p>For Team tests, use the updated proxy and keep <code>~/.phi-shield/installation-id</code> private and persistent. Each proxy installation occupies one seat. Use synthetic data only.</p>
             <pre>phi-shield serve</pre>
@@ -193,14 +193,14 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
             <h3>Or download directly</h3>
             <p>Prefer a standalone installer? Download from <a href="https://github.com/roniamiel111/phishield-site/releases" target="_blank">GitHub Releases</a>:</p>
             <p style="margin-top:4px;"><strong>Windows:</strong> <a href="https://github.com/roniamiel111/phishield-site/releases/download/v0.2.0/PHI.Shield.Setup.0.1.0.exe"><code>PHI.Shield.Setup.0.1.0.exe</code></a> (release v0.2.0)</p>
-            <p style="font-size:12px;color:#94a3b8;margin-top:4px;">macOS and Linux installers coming soon.</p>
+            
           </div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-content">
             <h3>Scrub text from anywhere</h3>
-            <p>PHI Shield runs in your system tray. Copy a clinical note to your clipboard, press the hotkey, and get scrubbed text back. Or use the scrub window to process files.</p>
+            <p>PHI Shield runs in your system tray. Copy fictional text, press the hotkey and review the result for missed identifiers.</p>
           </div>
         </div>
         <div class="note">Microsoft Store version is signed by Microsoft — no security warnings, clean install and uninstall, automatic updates. IT teams can deploy via Microsoft Intune or SCCM.</div>
@@ -223,7 +223,7 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
           <div class="step-num">1</div>
           <div class="step-content">
             <h3>Run the published package in a container</h3>
-            <pre>docker run --rm -p 127.0.0.1:8420:8420 -e PHI_SHIELD_API_KEY=change-me \
+            <pre>docker run --rm -p 127.0.0.1:8420:8420 -e PHI_SHIELD_API_KEY \
   python:3.12-slim sh -c "pip install phi-shield==0.2.0 &amp;&amp; phi-shield serve --host 0.0.0.0 --port 8420"</pre>
             <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code>. The vault is ephemeral by default; configure persistent storage and a master key before relying on restart recovery.</p>
           </div>
@@ -245,7 +245,7 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
   <div class="container">
     &copy; 2026 PHI Shield. All rights reserved. &middot; <a href="index.html">Home</a>
   </div>
-</footer>
+ &nbsp; <a href="/resources.html">All guides</a></footer>
 
 </body>
 </html>

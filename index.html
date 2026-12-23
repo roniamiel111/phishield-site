@@ -398,7 +398,7 @@ footer a:hover { color: var(--gray-700); }
   <div class="container">
     <div class="hero-badge">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5.5L13 7L8.5 8.5L7 13L5.5 8.5L1 7L5.5 5.5L7 1Z" fill="currentColor"/></svg>
-      Multiple detection layers. Every request verified.
+      Multiple detection layers. Review results before sharing.
     </div>
 <h1>Use AI in healthcare.<br><span>Control what leaves your machine.</span></h1>
 <p>PHI Shield detects and replaces patient identifiers locally before supported AI requests. Preserve clinical context, review what was removed, and restore matching identifiers in responses.</p>
@@ -412,8 +412,8 @@ footer a:hover { color: var(--gray-700); }
         <div class="label">Detection layers</div>
       </div>
       <div class="hero-stat">
-        <div class="num">143K+</div>
-        <div class="label">Clinical terms preserved</div>
+        <div class="num">Vocabulary</div>
+        <div class="label">Clinical term matching</div>
       </div>
       <div class="hero-stat">
         <div class="num">47K+</div>
@@ -431,14 +431,14 @@ footer a:hover { color: var(--gray-700); }
   <div class="container">
     <div class="section-label">Three ways to protect</div>
     <div class="section-title">Browser. Desktop. API.</div>
-    <div class="section-subtitle">Every surface your team uses AI, PHI Shield is there.</div>
+    <div class="section-subtitle">Choose a supported workflow.</div>
     <div class="platform-grid">
       <div class="platform-card">
         <div class="icon">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
         </div>
         <h3>Chrome Extension</h3>
-        <p>Intercepts fetch() calls on LLM sites in real time. PHI is scrubbed before the request leaves your browser. No proxy needed.</p>
+        <p>Uses the local PHI Shield service to process supported requests. Test with fictional text and review results before sharing.</p>
         <div class="supported">
           <span class="tag">ChatGPT</span>
           <span class="tag">Claude</span>
@@ -455,12 +455,12 @@ footer a:hover { color: var(--gray-700); }
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
         <h3>Desktop App</h3>
-        <p>System tray app for Windows, macOS, and Linux. Scrub clipboard with a hotkey, process files, manage allowlists, and view scrub reports. Available on the <strong>Microsoft Store</strong> for one-click install.</p>
+        <p>System tray app for Windows. Scrub clipboard with a hotkey, process files, manage allowlists, and view scrub reports. Available on the <strong>Microsoft Store</strong> for one-click install.</p>
         <div class="supported">
           <span class="tag">Microsoft Store</span>
           <span class="tag">Windows</span>
-          <span class="tag">macOS</span>
-          <span class="tag">Linux</span>
+          
+          
         </div>
       </div>
       <div class="platform-card">
@@ -507,7 +507,7 @@ footer a:hover { color: var(--gray-700); }
       <div class="pipeline-step">
         <div class="step-num">4</div>
         <h3>Verification Gate</h3>
-        <p>Post-scrub safety net. Any word from the original that survived and isn't clinical vocabulary gets caught.</p>
+        <p>A final check can flag unfamiliar words that remain in the output.</p>
         <div class="conf" style="background:#d1fae5;color:#047857;">Confidence: 1.00</div>
       </div>
     </div>
@@ -580,7 +580,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
       <div class="gate-arrow">&rarr;</div>
       <div class="gate-step highlight">
         <h3>Gate compares</h3>
-        <p>Every surviving word is checked: is it in the 143K clinical vocabulary? If not, it's a potential leak.</p>
+        <p>Vocabulary checks help flag unexpected words for review.</p>
       </div>
       <div class="gate-arrow">&rarr;</div>
       <div class="gate-step">
@@ -595,7 +595,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
   <div class="container">
     <div class="section-label">Full transparency</div>
     <div class="section-title">See exactly what was scrubbed</div>
-    <div class="section-subtitle">Every surface shows a detailed scrub report: what PHI was found, its type, the original value, and what it was replaced with.</div>
+    <div class="section-subtitle">A scrub report can help you review what PHI was found, its type, the original value, and what it was replaced with.</div>
     <div class="report-demo">
       <div class="report-header">
         <h4>Scrub Report</h4>
@@ -666,7 +666,7 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <div class="feature-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
-        <h3>143,000+ clinical terms</h3>
+        <h3>Clinical vocabulary</h3>
         <p>ICD-10, SNOMED CT, LOINC, CPT, HCPCS, NDC, RxNorm, drug names, anatomy, procedures. Clinical context stays intact.</p>
       </div>
       <div class="feature-card">
@@ -731,75 +731,10 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
   </div>
 </section>
 
-<section class="benchmark" id="benchmark" style="padding:80px 0;background:var(--gray-900);color:#fff">
-  <div class="container">
-    <div class="section-label" style="color:#818cf8">Independent validation</div>
-    <div class="section-title" style="color:#fff">How we compare</div>
-    <div class="section-subtitle" style="color:#9ca3af">Head-to-head on the i2b2 2014 de-identification benchmark &mdash; the standard used by published research.</div>
-    <div style="overflow-x:auto;margin-top:32px">
-      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#e2e8f0">
-        <thead>
-          <tr style="border-bottom:2px solid rgba(255,255,255,0.15)">
-            <th style="text-align:left;padding:12px 16px;font-weight:600;color:#818cf8">Metric</th>
-            <th style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">PHI Shield</th>
-            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">LLM-Anonymizer<br><span style="font-size:11px;font-weight:400">(NEJM AI 2025)</span></th>
-            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">Microsoft Presidio</th>
-            <th style="text-align:center;padding:12px 16px;font-weight:600;color:#9ca3af">AWS Comprehend Medical</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
-            <td style="padding:12px 16px;font-weight:500">Recall (PHI caught)</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">100%*</td>
-            <td style="text-align:center;padding:12px 16px">99.24%</td>
-            <td style="text-align:center;padding:12px 16px">89.6%</td>
-            <td style="text-align:center;padding:12px 16px">93.2%</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
-            <td style="padding:12px 16px;font-weight:500">PHI leaves your network?</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">No &mdash; local only</td>
-            <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to LLM API</td>
-            <td style="text-align:center;padding:12px 16px;color:#22c55e">No (self-hosted)</td>
-            <td style="text-align:center;padding:12px 16px;color:#f59e0b">Yes &mdash; sent to AWS</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
-            <td style="padding:12px 16px;font-weight:500">HIPAA Safe Harbor coverage</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">18/18 identifiers</td>
-            <td style="text-align:center;padding:12px 16px">15/18</td>
-            <td style="text-align:center;padding:12px 16px">12/18</td>
-            <td style="text-align:center;padding:12px 16px">14/18</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
-            <td style="padding:12px 16px;font-weight:500">Clinical content preserved</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">210K+ terms</td>
-            <td style="text-align:center;padding:12px 16px">Not measured</td>
-            <td style="text-align:center;padding:12px 16px">Limited</td>
-            <td style="text-align:center;padding:12px 16px">Medical entities only</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.08)">
-            <td style="padding:12px 16px;font-weight:500">Cost per 1K notes</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">$0 (local)</td>
-            <td style="text-align:center;padding:12px 16px">~$15 (GPT-4 API)</td>
-            <td style="text-align:center;padding:12px 16px">$0 (self-hosted)</td>
-            <td style="text-align:center;padding:12px 16px">~$2.50</td>
-          </tr>
-          <tr>
-            <td style="padding:12px 16px;font-weight:500">Setup time</td>
-            <td style="text-align:center;padding:12px 16px;font-weight:700;color:#22c55e">&lt; 2 minutes</td>
-            <td style="text-align:center;padding:12px 16px">30+ min (API keys, Python)</td>
-            <td style="text-align:center;padding:12px 16px">1+ hour (Docker, config)</td>
-            <td style="text-align:center;padding:12px 16px">15 min (AWS account)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:12px;color:#6b7280;margin-top:16px">
-      *100% recall achieved on i2b2 2014 de-identification corpus with verification gate enabled. Real-world results may vary with novel identifier formats.
-      LLM-Anonymizer recall from Tayebi Arasteh et al., NEJM AI 2025. Presidio and Comprehend Medical figures from published benchmarks.
-      All results reflect default configurations.
-    </p>
-  </div>
-</section>
+<section class="benchmark" id="benchmark" style="padding:60px 0;background:var(--gray-900);color:#fff">
+<div class="container"><h2>How to evaluate detection</h2>
+<p>Use fictional examples with known identifiers. Count missed identifiers and clinical terms changed by mistake. Check that restoration reproduces the original text. A successful example cannot establish accuracy on other inputs.</p>
+<a style="color:#bfdbfe" href="/identifier-round-trip-check.html">Try the round-trip exercise</a></div></section>
 
 <section class="allowlist-highlight" id="customize" style="padding:80px 0;background:var(--gray-50)">
   <div class="container">
@@ -876,10 +811,10 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         <div class="period">Forever &middot; No credit card</div>
         <ul>
           <li>Chrome extension for 8 LLM sites</li>
-          <li>Desktop app (Win, macOS, Linux)</li>
+          <li>Desktop app (Windows)</li>
           <li>API proxy for 4 providers</li>
           <li>4-stage detection pipeline</li>
-          <li>143K+ clinical terms preserved</li>
+          <li>Clinical vocabulary checks</li>
           <li>Scrub report on all platforms</li>
           <li>Community support</li>
         </ul>
@@ -947,9 +882,9 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
 <section class="cta">
   <div class="container">
     <h2>Your patients trust you with their data.<br>Don't send it to an LLM.</h2>
-    <p>PHI Shield detects and replaces patient identifiers locally before supported AI requests. Chrome extension, desktop app, and API proxy. Install in 60 seconds.</p>
+    <p>PHI Shield detects and replaces patient identifiers locally before supported AI requests. Chrome extension, desktop app, and API proxy.</p>
     <div class="hero-buttons">
-      <a href="install.html" class="btn btn-white btn-lg">Install now — 60 seconds</a>
+      <a href="install.html" class="btn btn-white btn-lg">Installation options</a>
     </div>
   </div>
 </section>

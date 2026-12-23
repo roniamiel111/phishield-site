@@ -133,7 +133,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
 
 <div class="container">
   <div class="hero">
-    <div class="badge">100% client-side — nothing leaves your browser</div>
+    <div class="badge">Browser demo · Synthetic examples only</div>
     <h1>Try PHI Shield live</h1>
     <p>Watch PHI get scrubbed in real time. This demo runs entirely in your browser — no server, no data sent anywhere.</p>
     <p style="background:#fff3cd;color:#856404;padding:10px 16px;border-radius:6px;font-size:0.9rem;margin-top:12px"><strong>⚠ For demonstration purposes, use synthetic data only. Do not enter real patient information.</strong></p>
@@ -194,10 +194,10 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
     <div class="features-grid">
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> 4-stage detection pipeline</h3>
-        <p>Regex patterns for all 18 HIPAA Safe Harbor identifiers, spaCy NER for contextual names, 47K US Census blocklist for locations, and a verification gate that catches anything the first 3 layers missed.</p>
+        <p>Several checks help identify possible identifiers. Detection can miss details, so review the result.</p>
       </div>
       <div class="feature-card">
-        <h3><span class="check">&#10003;</span> 210K clinical vocabulary</h3>
+        <h3><span class="check">&#10003;</span> Clinical vocabulary checks</h3>
         <p>Preserves medical terminology from ICD-10-CM, RxNorm, HCPCS, SNOMED CT, NDC. Drug names, diagnoses, procedures, anatomy — all stay intact while PHI is scrubbed.</p>
       </div>
       <div class="feature-card">
@@ -205,7 +205,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <p>Works on ChatGPT, Claude, Gemini, Perplexity, Mistral, HuggingChat, Poe, and Cohere. Auto-intercepts requests before they leave your browser.</p>
       </div>
       <div class="feature-card">
-        <h3><span class="check">&#10003;</span> Desktop app (Windows / Mac / Linux)</h3>
+        <h3><span class="check">&#10003;</span> Desktop app (Windows)</h3>
         <p>Standalone Electron app with scrub panel, file upload, scrub report, allowlist management, and evidence PDF download. No browser required.</p>
       </div>
       <div class="feature-card">
@@ -218,7 +218,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Hash-chained audit ledger</h3>
-        <p>Every scrub event is recorded with a SHA-256 hash chaining to the previous entry. Tamper-evident cryptographic proof of every action taken.</p>
+        <p>Review available audit records for your deployment.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Evidence PDF export</h3>
@@ -230,7 +230,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Learning feedback loop</h3>
-        <p>False positives and negatives feed back into detection accuracy. Cross-instance export/import — deploy at 10 hospitals, every instance gets smarter.</p>
+        <p>Use fictional examples to document missed identifiers and unnecessary replacements.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Live vocabulary pipeline</h3>
@@ -261,7 +261,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
 
   <!-- SECTION 3: PERSONA PATHS -->
   <div class="demo-section" id="section-personas">
-    <h2 class="section-title">Get started in 60 seconds</h2>
+    <h2 class="section-title">Get started</h2>
     <p class="section-subtitle">No account required. No sign-up. No credit card. Pick your path.</p>
 
     <div class="persona-cards">
@@ -270,7 +270,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <div class="subtitle">Using ChatGPT, Claude, or Gemini for literature review, data analysis, or clinical NLP</div>
         <ul class="steps">
           <li><span class="step-num">1</span> Install the Chrome extension (drag and drop)</li>
-          <li><span class="step-num">2</span> Start the local server: <code>pip install phi-shield && phi-shield start</code></li>
+          <li><span class="step-num">2</span> <a href="/install.html#local-server">Configure the local server</a> and use the same private API key in the extension.</li>
           <li><span class="step-num">3</span> Go to ChatGPT / Claude / Gemini — PHI Shield badge appears</li>
           <li><span class="step-num">4</span> Paste your clinical text — PHI is scrubbed before it leaves your machine</li>
           <li><span class="step-num">5</span> Click the badge to see what was scrubbed and download evidence PDF</li>
@@ -282,7 +282,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <h3>Clinician</h3>
         <div class="subtitle">Using AI tools for clinical decision support, discharge summaries, or patient communication</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> Download the desktop app (Windows / Mac / Linux)</li>
+          <li><span class="step-num">1</span> Download the desktop app (Windows)</li>
           <li><span class="step-num">2</span> Open it — no configuration needed</li>
           <li><span class="step-num">3</span> Paste your note, click "Scrub" — see exactly what was removed</li>
           <li><span class="step-num">4</span> Copy the scrubbed text to any AI tool</li>
@@ -296,7 +296,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <div class="subtitle">Building healthcare AI apps, integrating LLMs into EHR workflows, or running clinical NLP pipelines</div>
         <ul class="steps">
           <li><span class="step-num">1</span> <code>pip install phi-shield</code></li>
-          <li><span class="step-num">2</span> <code>phi-shield start</code> — API server on port 8420</li>
+          <li><span class="step-num">2</span> <a href="/install.html#local-server">Set the local API key</a>, then run <code>phi-shield serve</code></li>
           <li><span class="step-num">3</span> Point your LLM calls at <code>localhost:8420/v1/chat/completions</code></li>
           <li><span class="step-num">4</span> PHI is scrubbed automatically — your existing code works unchanged</li>
           <li><span class="step-num">5</span> Add <code>/v1/evidence-report</code> to your compliance workflow</li>
@@ -322,7 +322,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
 
 <footer>
   PHI Shield &mdash; this demo runs entirely in your browser; nothing you type here is sent anywhere.
-</footer>
+ &nbsp; <a href="/resources.html">All guides</a></footer>
 
 <script>
 // ==================== CLIENT-SIDE PHI SCRUBBING ENGINE ====================
@@ -547,7 +547,7 @@ function loadSample(type) {
 
 function scrubText() {
   const text = document.getElementById('inputText').value.trim();
-  if (!text) { alert('Paste a clinical note first.'); return; }
+  if (!text) { alert('Enter a fictional example first.'); return; }
 
   lastResult = scrubClientSide(text);
 
