@@ -135,7 +135,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
   <div class="hero">
     <div class="badge">Browser demo · Synthetic examples only</div>
     <h1>Try PHI Shield live</h1>
-    <p>Watch PHI get scrubbed in real time. This demo runs entirely in your browser — no server, no data sent anywhere.</p>
+    <p>Choose a fictional sample and compare the highlighted text with the original. This browser example illustrates pattern matching. It does not test your installed software.</p>
     <p style="background:#fff3cd;color:#856404;padding:10px 16px;border-radius:6px;font-size:0.9rem;margin-top:12px"><strong>⚠ For demonstration purposes, use synthetic data only. Do not enter real patient information.</strong></p>
   </div>
 
@@ -189,7 +189,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
   <!-- SECTION 2: ALL FEATURES -->
   <div class="demo-section" id="section-features">
     <h2 class="section-title">What you get with PHI Shield</h2>
-    <p class="section-subtitle">Every feature built into the product, across all three surfaces.</p>
+    <p class="section-subtitle">Features vary by setup and plan. Verify the behavior of your installed version.</p>
 
     <div class="features-grid">
       <div class="feature-card">
@@ -198,11 +198,11 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Clinical vocabulary checks</h3>
-        <p>Preserves medical terminology from ICD-10-CM, RxNorm, HCPCS, SNOMED CT, NDC. Drug names, diagnoses, procedures, anatomy — all stay intact while PHI is scrubbed.</p>
+        <p>Check whether medical terms such as diagnosis codes survive masking. Review unexpected changes.</p>
       </div>
       <div class="feature-card">
-        <h3><span class="check">&#10003;</span> Chrome extension (8 LLM sites)</h3>
-        <p>Works on ChatGPT, Claude, Gemini, Perplexity, Mistral, HuggingChat, Poe, and Cohere. Auto-intercepts requests before they leave your browser.</p>
+        <h3><span class="check">&#10003;</span> Chrome extension</h3>
+        <p>Test each supported browser workflow separately. Check the final request with a fictional sample and a mock destination.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Desktop app (Windows)</h3>
@@ -210,11 +210,11 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> API proxy (4 LLM providers)</h3>
-        <p>Drop-in replacement for OpenAI, Anthropic, Azure, and Vertex AI endpoints. Your existing code works unchanged — just change the base URL.</p>
+        <p>Configure the local proxy, authentication and provider settings for your client. Test compatibility with a mock destination before connecting a provider.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Round-trip restore</h3>
-        <p>PHI is tokenized with reversible mappings stored in an encrypted vault. After the LLM responds, original patient names and identifiers are restored automatically.</p>
+        <p>Reversible mappings allow local restoration. Check that the restored text matches the original and restrict access to the mappings.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Hash-chained audit ledger</h3>
@@ -226,7 +226,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> AES-256-GCM vault encryption</h3>
-        <p>PHI-to-token mappings encrypted with per-tenant keys. Automatic key rotation. Defense-in-depth for the most sensitive data in the system.</p>
+        <p>PHI-to-token mappings encrypted with per-tenant keys. Review key rotation settings. Defense-in-depth for the most sensitive data in the system.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Learning feedback loop</h3>
@@ -234,7 +234,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Live vocabulary pipeline</h3>
-        <p>Auto-updates from FDA Drug Labels, NDC Directory, RxNorm, ICD-10-CM, and SNOMED CT. New drug approvals and diagnosis codes appear automatically.</p>
+        <p>Verify the vocabulary sources and update schedule in your deployment before relying on new terms.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Confidence thresholds</h3>
@@ -242,7 +242,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Scrub report UI</h3>
-        <p>See exactly what was scrubbed, by type, with original values and replacement tokens. Available on all three surfaces: Chrome badge, desktop panel, and API response.</p>
+        <p>See exactly what was scrubbed, by type, with original values and replacement tokens. Treat any report containing original values as sensitive.</p>
       </div>
       <div class="feature-card">
         <h3><span class="check">&#10003;</span> Regulatory intelligence</h3>
@@ -262,18 +262,18 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
   <!-- SECTION 3: PERSONA PATHS -->
   <div class="demo-section" id="section-personas">
     <h2 class="section-title">Get started</h2>
-    <p class="section-subtitle">No account required. No sign-up. No credit card. Pick your path.</p>
+    <p class="section-subtitle">Choose a local test. Use fictional examples only and review each result.</p>
 
     <div class="persona-cards">
       <div class="persona-card">
         <h3>Researcher</h3>
         <div class="subtitle">Using ChatGPT, Claude, or Gemini for literature review, data analysis, or clinical NLP</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> Install the Chrome extension (drag and drop)</li>
-          <li><span class="step-num">2</span> <a href="/install.html#local-server">Configure the local server</a> and use the same private API key in the extension.</li>
-          <li><span class="step-num">3</span> Go to ChatGPT / Claude / Gemini — PHI Shield badge appears</li>
-          <li><span class="step-num">4</span> Paste your clinical text — PHI is scrubbed before it leaves your machine</li>
-          <li><span class="step-num">5</span> Click the badge to see what was scrubbed and download evidence PDF</li>
+          <li><span class="step-num">1</span> Unzip the extension from the <a href="/install.html">installation guide</a>. In Chrome, enable Developer mode at <code>chrome://extensions</code> and select <strong>Load unpacked</strong>. Choose the extracted folder.</li>
+          <li><span class="step-num">2</span> <a href="/install.html#local-server">Start the local server</a> and enter the matching private API key in the extension settings.</li>
+          <li><span class="step-num">3</span> Prepare a fictional sample such as <code>Contact demo@example.invalid in 4 days</code>.</li>
+          <li><span class="step-num">4</span> Test locally before using a supported website. Keep the sample out of live chats.</li>
+          <li><span class="step-num">5</span> Compare the result with the original. If the address remains or the interval changes, stop and investigate.</li>
         </ul>
         <span class="time">Setup: under 2 minutes</span>
       </div>
@@ -282,11 +282,11 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <h3>Clinician</h3>
         <div class="subtitle">Using AI tools for clinical decision support, discharge summaries, or patient communication</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> Download the desktop app (Windows)</li>
-          <li><span class="step-num">2</span> Open it — no configuration needed</li>
-          <li><span class="step-num">3</span> Paste your note, click "Scrub" — see exactly what was removed</li>
-          <li><span class="step-num">4</span> Copy the scrubbed text to any AI tool</li>
-          <li><span class="step-num">5</span> Paste the AI response back — original patient names restored automatically</li>
+          <li><span class="step-num">1</span> <a href="/install.html">Install the Windows desktop app</a>.</li>
+          <li><span class="step-num">2</span> Open the scrub window and check the local service connection.</li>
+          <li><span class="step-num">3</span> Use a fictional example such as <code>Call 202-555-0147 in 2 days</code>.</li>
+          <li><span class="step-num">4</span> Run the scrub action and review the result locally. Check the number and the follow-up interval separately.</li>
+          <li><span class="step-num">5</span> Keep the test offline. Masking alone does not establish that a note is safe to share.</li>
         </ul>
         <span class="time">Setup: under 1 minute</span>
       </div>
@@ -295,24 +295,24 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <h3>Developer</h3>
         <div class="subtitle">Building healthcare AI apps, integrating LLMs into EHR workflows, or running clinical NLP pipelines</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> <code>pip install phi-shield</code></li>
-          <li><span class="step-num">2</span> <a href="/install.html#local-server">Set the local API key</a>, then run <code>phi-shield serve</code></li>
-          <li><span class="step-num">3</span> Point your LLM calls at <code>localhost:8420/v1/chat/completions</code></li>
-          <li><span class="step-num">4</span> PHI is scrubbed automatically — your existing code works unchanged</li>
-          <li><span class="step-num">5</span> Add <code>/v1/evidence-report</code> to your compliance workflow</li>
+          <li><span class="step-num">1</span> Install the package with <code>pip install phi-shield</code>.</li>
+          <li><span class="step-num">2</span> <a href="/install.html#local-server">Set the private API key</a> and run <code>phi-shield serve --host 127.0.0.1 --port 8420</code>.</li>
+          <li><span class="step-num">3</span> Use the <a href="/python-phi-detection.html">Python walkthrough</a> to test a fictional string against the local service.</li>
+          <li><span class="step-num">4</span> Check the masked text for missed identifiers and unintended changes before testing restoration.</li>
+          <li><span class="step-num">5</span> Compare the restored string with the original. Log only test outcomes, never keys or input text.</li>
         </ul>
         <span class="time">Setup: under 5 minutes</span>
       </div>
 
       <div class="persona-card">
         <h3>Health system / Enterprise</h3>
-        <div class="subtitle">Deploying AI tools across departments with HIPAA compliance, audit trails, and multi-tenant isolation</div>
+        <div class="subtitle">Reviewing deployment, audit records and access controls across departments</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> Deploy via Docker: <code>docker pull phishield/server</code></li>
-          <li><span class="step-num">2</span> Configure tenant isolation and vault encryption keys</li>
-          <li><span class="step-num">3</span> Distribute Chrome extension via enterprise policy</li>
-          <li><span class="step-num">4</span> Enable audit ledger and evidence PDF for compliance team</li>
-          <li><span class="step-num">5</span> Set up vocabulary pipeline for auto-updates from FDA / NLM / CMS</li>
+          <li><span class="step-num">1</span> Use the <a href="/install.html">Docker instructions</a> in an isolated test environment with a private key.</li>
+          <li><span class="step-num">2</span> Keep the service on loopback and use synthetic records only.</li>
+          <li><span class="step-num">3</span> Map where inputs, outputs and logs are stored. Review who can read or restore them.</li>
+          <li><span class="step-num">4</span> Use a mock endpoint to test failures and retries without contacting a model provider.</li>
+          <li><span class="step-num">5</span> Review results with your privacy and security teams before considering deployment.</li>
         </ul>
         <span class="time">Setup: under 1 hour</span>
       </div>
