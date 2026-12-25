@@ -429,8 +429,8 @@ footer a:hover { color: var(--gray-700); }
 
 <section class="platforms" id="platforms">
   <div class="container">
-    <div class="section-label">Three ways to protect</div>
-    <div class="section-title">Browser. Desktop. API.</div>
+    <div class="section-label">Multiple ways to protect</div>
+    <div class="section-title">Browser. Desktop. API. Docker.</div>
     <div class="section-subtitle">Choose a supported workflow.</div>
     <div class="platform-grid">
       <div class="platform-card">
@@ -696,6 +696,41 @@ Emergency contact: <span class="safe">[NAME-d5e9]</span>
         </div>
         <h3>Document ingestion</h3>
         <p>Strip PHI from PDFs, CSVs, HL7 messages, FHIR bundles, and DICOM metadata before they reach your LLM.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>HMAC-secured tokens</h3>
+        <p>Token generation uses keyed HMAC instead of plain hashing. Prevents brute-force guessing of sensitive values like SSNs from their tokens.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M12 4v16"/><path d="M4 8l8-4 8 4"/></svg>
+        </div>
+        <h3>Persistent audit ledger</h3>
+        <p>Hash-chained audit trail stored in SQLite. Survives restarts and provides tamper-evident compliance evidence for auditors.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        </div>
+        <h3>Account lockout</h3>
+        <p>Automatically locks access after repeated failed API key attempts. Protects against brute-force attacks with configurable thresholds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14a1 1 0 01-.78-1.63l9.9-10.2a.5.5 0 01.86.46l-1.92 6.02A1 1 0 0013 10h7a1 1 0 01.78 1.63l-9.9 10.2a.5.5 0 01-.86-.46l1.92-6.02A1 1 0 0011 14H4z"/></svg>
+        </div>
+        <h3>Deep message scrubbing</h3>
+        <p>Scrubs tool call inputs, function arguments, document titles, metadata, and nested content across OpenAI, Anthropic, and Gemini formats.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <h3>Auto-update notifications</h3>
+        <p>CLI, Docker, and desktop clients check for new versions on startup and notify you when updates are available.</p>
       </div>
     </div>
   </div>
