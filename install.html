@@ -72,7 +72,7 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
 <section class="hero">
   <div class="container">
     <h1>Install PHI Shield</h1>
-    <p>Python and Docker run the same <a href="https://pypi.org/project/phi-shield/0.2.3/">0.2.3 server</a>. The browser extension and Windows installer have separate version numbers.</p>
+    <p>Every option below installs the latest release. See <a href="https://pypi.org/project/phi-shield/">the current version on PyPI</a>.</p>
   </div>
 </section>
 
@@ -95,8 +95,8 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
           <div class="step-num">1</div>
           <div class="step-content">
             <h3>Download the extension</h3>
-            <p>Download <a href="https://github.com/roniamiel111/phishield-site/releases/tag/v0.2.0">phi-shield-extension.zip from GitHub release v0.2.0</a>.</p>
-            <p>Compatibility check: the 0.2.0 extension’s API client successfully tokenized and restored a synthetic email using server 0.2.3 in Docker. This check covered only those two API calls. Test your browser workflow with fictional data before use.</p>
+            <p>Download <a href="https://github.com/roniamiel111/phishield-site/releases/latest/download/phi-shield-extension.zip">phi-shield-extension.zip</a> from the latest release.</p>
+            <p>Test your browser workflow with fictional data before use.</p>
           </div>
         </div>
         <div class="step">
@@ -140,9 +140,9 @@ footer { padding: 48px 0; border-top: 1px solid var(--gray-200); color: var(--gr
           <div class="step-num">1</div>
           <div class="step-content">
             <h3>Install from PyPI with Python 3.12 or later</h3>
-            <pre>python -m pip install phi-shield==0.2.3
+            <pre>python -m pip install --upgrade phi-shield
 python -m spacy download en_core_web_sm</pre>
-            <p style="margin-top:8px;">The second command downloads the language model for the name-recognition stage. Without it, more names that are also ordinary words (for example "Mark") pass through. Some, such as "Hope", can pass through even with it, so review the output.</p>
+            <p style="margin-top:8px;">The second command downloads the language model for the name-recognition stage. Without it, more names pass through, especially unusual ones. Some can pass through even with it, so review the output.</p>
           </div>
         </div>
         <div class="step">
@@ -193,7 +193,7 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
           <div class="step-content">
             <h3>Or download directly</h3>
             <p>Prefer a standalone installer? Download from <a href="https://github.com/roniamiel111/phishield-site/releases" target="_blank">GitHub Releases</a>:</p>
-            <p style="margin-top:4px;"><strong>Windows:</strong> <a href="https://github.com/roniamiel111/phishield-site/releases/download/v0.2.0/PHI.Shield.Setup.0.1.0.exe"><code>PHI.Shield.Setup.0.1.0.exe</code></a> (installer labeled 0.1.0 in GitHub release v0.2.0). Windows compatibility with server 0.2.3 has not been verified.</p>
+            <p style="margin-top:4px;"><strong>Windows:</strong> <a href="https://github.com/roniamiel111/phishield-site/releases/latest/download/PHI-Shield-Setup.exe"><code>PHI-Shield-Setup.exe</code></a>. Windows may show a SmartScreen warning because this installer is not code signed. If you have an earlier version, install this one over it.</p>
             
           </div>
         </div>
@@ -226,7 +226,7 @@ client = OpenAI(base_url="http://localhost:8420/v1", default_headers={"X-API-Key
             <h3>Run the published package in a container</h3>
             <p>Export <code>PHI_SHIELD_API_KEY</code> in your shell first. Use the same private key in your client. See <a href="#local-server">key setup</a>.</p>
             <pre>docker run --rm -p 127.0.0.1:8420:8420 -e PHI_SHIELD_API_KEY \
-  python:3.12-slim sh -c "pip install phi-shield==0.2.3 &amp;&amp; python -m spacy download en_core_web_sm &amp;&amp; phi-shield serve --host 0.0.0.0 --port 8420"</pre>
+  python:3.12-slim sh -c "pip install phi-shield &amp;&amp; python -m spacy download en_core_web_sm &amp;&amp; phi-shield serve --host 0.0.0.0 --port 8420"</pre>
             <p style="margin-top:8px;">Server runs at <code>http://localhost:8420</code>. The vault is ephemeral by default; configure persistent storage and a master key before relying on restart recovery.</p>
           </div>
         </div>
