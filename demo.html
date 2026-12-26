@@ -295,7 +295,7 @@ footer { text-align: center; padding: 48px 0 24px; color: var(--gray-500); font-
         <h3>Developer</h3>
         <div class="subtitle">Building healthcare AI apps, integrating LLMs into EHR workflows, or running clinical NLP pipelines</div>
         <ul class="steps">
-          <li><span class="step-num">1</span> Install the package with <code>pip install phi-shield</code>.</li>
+          <li><span class="step-num">1</span> Install the package with <code>pip install phi-shield</code>, then run <code>python -m spacy download en_core_web_sm</code>.</li>
           <li><span class="step-num">2</span> <a href="/install.html#local-server">Set the private API key</a> and run <code>phi-shield serve --host 127.0.0.1 --port 8420</code>.</li>
           <li><span class="step-num">3</span> Use the <a href="/python-phi-detection.html">Python walkthrough</a> to test a fictional string against the local service.</li>
           <li><span class="step-num">4</span> Check the masked text for missed identifiers and unintended changes before testing restoration.</li>
