@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthetic clinical notes for PHI masking tests | PHI Shield</title>
+<meta name="description" content="Practice checking clinical text for missed identifiers, lost instructions and logging risks with three fictional examples and answer keys.">
+<link rel="canonical" href="https://phishield.dev/synthetic-note-lab.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fb;color:#142e46;font:17px/1.55 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 5% 60px}nav,footer{display:flex;gap:20px;flex-wrap:wrap}nav{justify-content:space-between}a,summary{color:#075bb3;font-weight:650}h1{font-size:clamp(32px,6vw,48px);line-height:1.09;letter-spacing:-.04em;margin:32px 0 14px}article{background:white;border:1px solid #d0e1ea;border-radius:16px;margin:20px 0;padding:22px}h2{font-size:21px;margin:0 0 12px}code{display:block;background:#102e44;color:#dcfff5;padding:16px;border-radius:9px;overflow-wrap:anywhere}summary{cursor:pointer;padding:10px 0}details[open]{border-bottom:2px solid #128173}strong{color:#066b62}
+</style></head><body><main>
+<nav><strong>PHI Shield</strong><a href="/resources.html">All privacy guides</a></nav>
+<h1>Can you spot the privacy failure?</h1>
+<p>Three fictional examples. Decide what should disappear and what must stay. Open each answer to compare your reasoning. These are illustrative exercises. No software runs on your text here.</p>
+<article><h2>01 · Check the whole request</h2>
+<code>Title — TEST-ID-721<br>Body — Call [EMAIL] in 48 hours.</code>
+<p>A reminder service needs only the action and timing. Is this request ready?</p>
+<details><summary>Reveal the missed field</summary><p>The title still includes a fictional identifier. Drop the title and send only the required instruction. Check the assembled request, including headers, for TEST-ID-721.</p></details></article>
+<article><h2>02 · Preserve the instruction</h2>
+<code>Input — Do not call demo@example.invalid today.<br>Mock output — Do call [EMAIL] today.</code>
+<p>The address disappeared. What else changed?</p>
+<details><summary>Check the meaning</summary><p>The missing word “not” reverses the instruction. Reject this output. Test that “Do not call” and “today” survive as well as checking that the email disappears.</p></details></article>
+<article><h2>03 · Inspect a failed retry</h2>
+<code>Request — Reply to [EMAIL] in 4 hours.<br>Error log — Timeout for demo@example.invalid</code>
+<p>Could you diagnose the timeout with less information?</p>
+<details><summary>Review the log</summary><p>Keep the step name, elapsed time and error type. Omit the address. Force another timeout offline and search the logs and retry queue for the fictional address.</p></details></article>
+<p>Passing these examples cannot establish de-identification or compliance. Use only fictional inputs in the public demo.</p>
+<footer><a href="/demo.html">Try the demo</a><a href="/install.html">Install locally</a><a href="/python-phi-detection.html">Test in Python</a></footer>
+</main></body></html>
