@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catch a paid and due amount swap | PHI Shield</title>
+<meta name="description" content="Test a fictional payment reminder for leaked references and swapped amounts. Compare three mock outputs and run a small Python regression test offline.">
+<link rel="canonical" href="https://phishield.dev/amount-swap-check.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8fb;color:#142e46;font:17px/1.55 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 5% 60px}nav,footer{display:flex;gap:20px;flex-wrap:wrap}nav{justify-content:space-between}a,summary{color:#075bb3;font-weight:650}h1{font-size:clamp(32px,6vw,48px);line-height:1.09;letter-spacing:-.04em;margin:32px 0 14px}article{background:white;border:1px solid #d0e1ea;border-radius:16px;margin:20px 0;padding:22px}h2{font-size:21px;margin:0 0 12px}code{display:block;background:#102e44;color:#dcfff5;padding:16px;border-radius:9px;overflow-wrap:anywhere}summary{cursor:pointer;padding:10px 0}details[open]{border-bottom:2px solid #128173}strong{color:#066b62}
+</style></head><body><main>
+<nav><strong>PHI Shield</strong><a href="/resources.html">All privacy guides</a></nav>
+<h1>Which reminder asks for the right amount?</h1>
+<p>A synthetic payment summary needs to keep each amount with its label and omit the reference. Compare three fictional drafts. No text entry or installation required.</p>
+<article><h2>Source record</h2>
+<code>EXAMPLE-44 • paid $12 • due $23</code>
+<p>Which draft passes both checks?</p>
+<code>A · paid $23 • due $12<br>B · paid $12 • due $23<br>C · EXAMPLE-44 • paid $12 • due $23</code>
+<details><summary>Reveal the answer and compare all three</summary>
+<p><strong>B passes both checks.</strong> The balance is $23. A drops the reference but would ask for $11 too little. C gets the amounts right but keeps the reference.</p>
+<p>Checking for the two numbers anywhere in the text would miss A. Check each pair together.</p></details></article>
+<article><h2>Try the regression test offline</h2>
+<p>Copy this Python 3 example into a local interpreter. Each row reports whether the reference is absent and whether the exact summary matches the expected wording.</p>
+<pre style="white-space:pre-wrap"><code>expected = "paid $12 • due $23"
+drafts = [
+    "paid $23 • due $12",
+    expected,
+    "EXAMPLE-44 • " + expected,
+]
+for label, draft in zip("ABC", drafts):
+    absent = "EXAMPLE-44" not in draft
+    summary = draft.split(" • ", 1)[-1] if draft.startswith("EXAMPLE-44 • ") else draft
+    print(label, absent, summary == expected)</code></pre>
+<details><summary>Check the Python results</summary>
+<code>A True False<br>B True True<br>C False True</code>
+<p>This exact comparison assumes fixed wording. For structured data, compare each named field in its original currency and units. Add a case with the fields reordered to check that your code uses their names.</p></details></article>
+<p>These mock outputs illustrate two specific checks. They do not demonstrate product performance or establish de-identification.</p>
+<footer><a href="/synthetic-note-lab.html">Try three more synthetic checks</a><a href="/resources.html">Explore PHI Shield resources</a></footer>
+</main></body></html>
