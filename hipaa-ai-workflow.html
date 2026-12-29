@@ -10,6 +10,13 @@ pre{overflow:auto;background:#122e43;color:#e5fffb;padding:18px;border-radius:10
 <header><a href="/">PHI Shield</a> &nbsp; / &nbsp; <a href="/resources.html">Resources</a></header>
 <h1>HIPAA and AI workflow review</h1><p>Trace an AI request from input to output and identify what a privacy reviewer still needs to establish.</p><p><strong>Use synthetic examples only.</strong> Never enter patient information in a public demo.</p><h2>Draw the data flow</h2>
 <p>Use a fictional note. List the source application, local filter, token mapping store, model provider and destination for the restored response. For each step, record who can read the text and how long it persists. Include logs, backups and support tools.</p>
+<h2>Test what happens after a correction</h2>
+<p>An outdated AI summary can stay visible after the original is fixed. Run these two checks yourself with a fictional note in a test environment. PHI Shield does not perform them for you.</p>
+<ul>
+<li><strong>Correct it at the source.</strong> Change the fictional summary, then open every system that received a copy. Each copy should show the new text or be clearly marked as outdated.</li>
+<li><strong>Correct it while a system is offline.</strong> Disconnect one receiving system, make the correction, then reconnect it. Check that it picks up the new text and that nobody can still act on the old version.</li>
+</ul>
+<p>Write down any copy that did not update and who is responsible for fixing it.</p>
 <h2>Separate tokenization from de-identification</h2>
 <p>A reversible mapping can restore identifiers. A reviewer should consider who holds it, what identifying details remain and whether any applicable de-identification requirements are met. A successful software test alone cannot determine compliance.</p>
 <h2>Document the decision</h2>
