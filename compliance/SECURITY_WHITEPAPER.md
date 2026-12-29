@@ -1,6 +1,6 @@
 # PHI Shield Security Overview
 
-Describes version 0.2.4. Updated December 29, 2026.
+Describes version 0.2.5. Updated December 29, 2026.
 
 ## Summary
 
@@ -16,12 +16,12 @@ PHI Shield combines three methods:
 
 1. Patterns for identifiers such as phone numbers, email addresses, Social Security numbers and record numbers.
 2. Name detection.
-3. A vocabulary of about 210,000 allowed terms. Words outside it are usually replaced, even when no pattern matches.
+3. A vocabulary of about 174,000 allowed terms. Words outside it are usually replaced, even when no pattern matches.
 
 Known limits:
 
 - An identifier can be made of ordinary words. "Lives near the old mill" may pass through unchanged.
-- Some formats are missed. In our own test of 0.2.4, the short date "3/14" was not replaced.
+- Some formats are missed. Short dates such as "3/14" are usually replaced, but one that looks like a score, such as "patient called 3/5", can pass through.
 - Words that are not identifiers may be replaced, which can change meaning.
 - Image handling covers image data and patient photo file names found in text. PHI Shield does not examine pictures.
 
