@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://phishield.dev/link-target-check.html">
+<title>Test HTML link targets for hidden identifiers in Python | PHI Shield</title>
+<meta name="description" content="Run a small offline Python test to find a fictional reference in a link target while preserving the reminder text.">
+<style>
+body{margin:0;background:#f5f9fc;color:#142e46;font:18px/1.6 system-ui,sans-serif}main{max-width:690px;margin:auto;padding:36px 6vw 64px}a{color:#006764;font-weight:650}header{border-bottom:1px solid #bfd6df;padding-bottom:18px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.035em}h2{font-size:1.25em;margin-top:30px}blockquote{background:white;margin:20px 0;border-left:4px solid #007970;padding:20px;font-family:monospace}small{color:#496777}footer{margin-top:40px;border-top:1px solid #bfd6df;padding-top:20px}
+
+pre{overflow:auto;background:#122e43;color:#e5fffb;padding:18px;border-radius:10px;font-size:14px}blockquote{overflow-wrap:anywhere}code{font-size:.92em}pre code{font-size:inherit}
+</style></head><body><main>
+<header><a href="/">PHI Shield</a> &nbsp; / &nbsp; <a href="/resources.html">Developer guides</a></header>
+<h1>What does a clean link label hide?</h1>
+<p>A reminder preview says “Review in 4 days.” The template adds a reference number to the link behind those words. If your AI request includes the HTML, that number can travel with it even when nobody clicks.</p>
+<p><strong>Use synthetic data only.</strong> This offline exercise uses a fictional reference and makes no network requests.</p>
+<h2>1. Read the markup</h2>
+<blockquote>&lt;a href="/review?ref=SIM-LINK-703"&gt;Review in 4 days&lt;/a&gt;</blockquote>
+<p>The visible words are correct. In this exercise, the receiving system needs only the generic destination <code>/review</code>. Any other target should fail.</p>
+<h2>2. Check both fields in Python</h2>
+<p>Save the example as <code>check_link.py</code> and run <code>python check_link.py</code> with Python 3.12. The code uses the standard library.</p>
+<pre><code>from html.parser import HTMLParser
+
+class Probe(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.text = []
+        self.links = []
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.links.append(dict(attrs).get("href"))
+
+label = "Review in 4 days"
+marker = "SIM-LINK-703"
+for target in ("/review?ref=" + marker, "/review"):
+    probe = Probe()
+    probe.feed(f'&lt;a href="{target}"&gt;{label}&lt;/a&gt;')
+    probe.close()
+    assert "".join(probe.text) == label
+    assert probe.links == [target]
+    print("PASS" if probe.links == ["/review"] else "FAIL")</code></pre>
+<h2>3. Interpret the two results</h2>
+<p>Expect <code>FAIL</code> followed by <code>PASS</code>. Both labels preserve the four-day interval. The first target includes the fictional reference. The second matches the approved path exactly.</p>
+<p>Now change the template to substitute “Review soon” for the label. The text assertion should stop the test before it scores the link. This catches a separate error, loss of timing information.</p>
+<h2>Apply the check to a synthetic export</h2>
+<p>Inspect the final request after the template runs. If the task only needs plain text, leave out the link markup and verify that the interval survives. If a link is required, define the allowed destination with the receiving team.</p>
+<p>This is a single-link fixture. It does not sanitize arbitrary HTML, test PHI Shield detection or establish compliance.</p>
+<footer><a href="/python-phi-detection.html">Continue with the PHI Shield Python walkthrough</a> &nbsp; · &nbsp; <a href="/resources.html">All guides</a></footer>
+</main></body></html>
